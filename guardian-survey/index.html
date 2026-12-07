@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance Awareness Survey</title>
+<meta name="description" content="A 2-minute survey on general insurance in Jamaica.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14z' fill='%2314b8a6'/%3E%3Cpath d='m22 33 7 7 14-16' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b1220; --card:rgba(255,255,255,.07); --card2:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.14); --text:#eef2ff; --mute:#a5b0cc;
+  --teal:#2dd4bf; --blue:#60a5fa; --amber:#fbbf24; --pink:#f472b6; --violet:#a78bfa;
+  --grad:linear-gradient(135deg,#2dd4bf,#60a5fa 55%,#a78bfa);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.5}
+/* animated backdrop */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 700px at 15% -10%,#13315c 0,transparent 60%),radial-gradient(900px 600px at 100% 100%,#2b1856 0,transparent 55%),var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 22s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#14b8a6;left:-80px;top:10%}
+.b2{width:360px;height:360px;background:#6366f1;right:-60px;top:-60px;animation-delay:-7s}
+.b3{width:380px;height:380px;background:#ec4899;left:40%;bottom:-140px;animation-delay:-13s;opacity:.3}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.12)}66%{transform:translate(-40px,50px) scale(.92)}}
+.shield-bg{position:absolute;font-size:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,48px);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,18,32,.55);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+.brand svg{width:34px;height:34px;filter:drop-shadow(0 4px 12px rgba(45,212,191,.5));animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08) rotate(-4deg)}}
+nav{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:999px;position:relative}
+nav button{border:0;background:none;color:var(--mute);font:inherit;font-weight:700;padding:9px 18px;border-radius:999px;cursor:pointer;position:relative;z-index:1;transition:color .25s}
+nav button.on{color:#06222b}
+.pill{position:absolute;top:5px;bottom:5px;border-radius:999px;background:var(--grad);transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1);box-shadow:0 6px 20px rgba(45,212,191,.35)}
+main{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,32px) 80px}
+.view{display:none}.view.on{display:block;animation:rise .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+/* survey */
+.hero{text-align:center;padding:clamp(28px,6vw,64px) clamp(18px,4vw,48px)}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;font-weight:900;margin:14px 0}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 200%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.hero p{color:var(--mute);max-width:560px;margin:0 auto 26px;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px}
+.chip{padding:7px 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:.9rem;color:var(--mute)}
+.cta{border:0;font:inherit;font-weight:800;font-size:1.05rem;padding:15px 34px;border-radius:999px;background:var(--grad);color:#06222b;cursor:pointer;box-shadow:0 10px 30px rgba(45,212,191,.35);transition:transform .2s,box-shadow .2s,opacity .2s;position:relative;overflow:hidden}
+.cta:hover:not(:disabled){transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px rgba(96,165,250,.45)}
+.cta:disabled{opacity:.35;cursor:not-allowed}
+.cta.ghost{background:var(--card2);color:var(--text);box-shadow:none;border:1px solid var(--line)}
+.wiz{padding:clamp(20px,4vw,40px);position:relative;overflow:hidden;min-height:440px}
+.prog{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .6s cubic-bezier(.3,1,.4,1);position:relative}
+.prog i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:sweep 1.6s linear infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.stepno{color:var(--mute);font-size:.85rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:22px}
+.q{animation:slideIn .5s cubic-bezier(.2,.8,.2,1)}
+.q.back{animation-name:slideBack}
+@keyframes slideIn{from{opacity:0;transform:translateX(60px)}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-60px)}}
+.q h2{font-size:clamp(1.4rem,3.6vw,2rem);line-height:1.2;margin-bottom:6px}
+.q .hint{color:var(--mute);margin-bottom:22px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--text);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;transition:transform .18s,border-color .2s,background .2s,box-shadow .2s;opacity:0;animation:pop .45s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+.opt:hover{transform:translateY(-3px);border-color:var(--teal);background:var(--card2)}
+.opt.sel{border-color:var(--teal);background:linear-gradient(135deg,rgba(45,212,191,.22),rgba(96,165,250,.18));box-shadow:0 8px 26px rgba(45,212,191,.25)}
+.opt .em{font-size:1.5rem;width:34px;text-align:center;transition:transform .3s}
+.opt.sel .em{transform:scale(1.25) rotate(-8deg)}
+.opt .tick{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:transparent;transition:.25s;flex:none}
+.opt.sel .tick{background:var(--teal);border-color:var(--teal);color:#06222b;transform:scale(1.1)}
+.field{width:100%;font:inherit;color:var(--text);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;outline:0;transition:border-color .2s,box-shadow .2s}
+.field:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+.field::placeholder{color:#7482a6}
+.stack{display:grid;gap:12px}
+.rank{display:flex;gap:12px;align-items:center}
+.rank b{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#06222b;display:grid;place-items:center;flex:none}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.err{color:#fda4af;font-size:.9rem;min-height:1.2em;margin-top:10px}
+.thanks{text-align:center;padding:clamp(30px,6vw,70px) 20px;animation:rise .6s}
+.thanks .big{font-size:4.5rem;animation:bounce 1.2s ease infinite}
+@keyframes bounce{50%{transform:translateY(-14px) rotate(6deg)}}
+.thanks h2{font-size:2rem;margin:10px 0}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* admin */
+.lock{max-width:440px;margin:40px auto;padding:36px;text-align:center}
+.lock .ico{font-size:3rem;animation:bounce 2.4s ease infinite}
+.lock input{margin:18px 0 12px;text-align:center;letter-spacing:3px}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.dash-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.dash-head h2{font-size:1.7rem}
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs2 button{font:inherit;font-weight:700;color:var(--mute);background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.tabs2 button.on{background:var(--grad);color:#06222b;border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.kpi{padding:20px;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:100px;height:100px;border-radius:50%;background:var(--grad);opacity:.18}
+.kpi .n{font-size:2.4rem;font-weight:900;line-height:1.1}
+.kpi .l{color:var(--mute);font-size:.88rem;margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.panel{padding:22px;margin-bottom:16px}
+.panel h3{font-size:1.1rem;margin-bottom:4px}
+.panel .sub{color:var(--mute);font-size:.85rem;margin-bottom:14px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 54px;align-items:center;gap:10px;margin:9px 0;font-size:.92rem}
+.bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{height:14px;border-radius:99px;background:var(--card2);overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width 1.1s cubic-bezier(.2,.9,.2,1)}
+.bar .v{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.funnel .tr i{background:linear-gradient(90deg,var(--c1,#2dd4bf),var(--c2,#60a5fa))}
+.insight{display:flex;gap:14px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;animation:pop .5s backwards}
+.insight .em{font-size:1.6rem}
+.insight b{display:block;margin-bottom:2px}
+.insight p{color:var(--mute);font-size:.94rem}
+.insight.good{border-left:4px solid var(--teal)}.insight.warn{border-left:4px solid var(--amber)}.insight.info{border-left:4px solid var(--blue)}
+.cloud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px}
+.cloud span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:700;animation:pop .5s backwards}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--mute);font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;position:sticky;top:0;background:#111a2e}
+.tbl tr:hover td{background:rgba(255,255,255,.04)}
+.scroll{max-height:520px;overflow:auto;border-radius:14px}
+.tag{display:inline-block;background:var(--card2);border-radius:99px;padding:2px 9px;margin:1px 3px 1px 0;font-size:.78rem;white-space:nowrap}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.dlc{padding:20px;text-align:left;font:inherit;color:var(--text);cursor:pointer;transition:transform .2s,border-color .2s}
+.dlc:hover{transform:translateY(-4px);border-color:var(--teal)}
+.dlc .em{font-size:2rem}
+.dlc b{display:block;margin:6px 0 2px}.dlc span{color:var(--mute);font-size:.88rem}
+.demo-banner{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:#fde68a;padding:10px 16px;border-radius:14px;font-size:.88rem;margin-bottom:16px}
+.search{max-width:320px}
+.empty{text-align:center;color:var(--mute);padding:40px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:560px){header{flex-direction:column}.bar{grid-template-columns:90px 1fr 46px}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<canvas id="fx"></canvas>
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14z" fill="url(#g)"/><path d="m22 33 7 7 14-16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Insurance Pulse</span>
+  </div>
+  <nav id="nav">
+    <span class="pill" id="pill"></span>
+    <button data-v="survey" class="on">📝 Survey</button>
+    <button data-v="admin">🔒 Results</button>
+  </nav>
+</header>
+
+<main>
+  <!-- SURVEY -->
+  <section class="view on" id="v-survey">
+    <div id="welcome" class="glass hero">
+      <div style="font-size:3.4rem" aria-hidden="true">🛡️</div>
+      <h1>What do you know about <span class="grad">insurance?</span></h1>
+      <p>Help us understand how people in Jamaica think about general insurance. It takes about two minutes, and it's anonymous.</p>
+      <div class="chips"><span class="chip">⏱️ ~2 minutes</span><span class="chip">🕶️ Anonymous</span><span class="chip">7 quick questions</span></div>
+      <button class="cta" id="start">Let's go →</button>
+    </div>
+    <div id="wiz" class="glass wiz" hidden>
+      <div class="prog"><i id="bar"></i></div>
+      <div class="stepno" id="stepno"></div>
+      <div id="qbox"></div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="nav"><button class="cta ghost" id="back">← Back</button><button class="cta" id="next">Next →</button></div>
+    </div>
+    <div id="done" class="glass thanks" hidden>
+      <div class="big">🎉</div>
+      <h2><span class="grad">Thank you!</span></h2>
+      <p style="color:var(--mute);max-width:440px;margin:0 auto 22px">Your answers have been recorded. You've helped us understand how insurance is seen across the island.</p>
+      <button class="cta ghost" id="again">Submit another response</button>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="view" id="v-admin">
+    <div id="lock" class="glass lock">
+      <div class="ico">🔐</div>
+      <h2 style="margin-top:8px">Admin area</h2>
+      <p style="color:var(--mute)">Enter the password to view responses and analysis.</p>
+      <input class="field" id="pw" type="password" placeholder="Password" autocomplete="current-password">
+      <div class="err" id="lockerr"></div>
+      <button class="cta" id="unlock">Unlock →</button>
+    </div>
+    <div id="dash" hidden></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+/* ============ helpers ============ */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CFG = window.SURVEY_CONFIG || {};
+const LIVE = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
+const H = () => ({apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json"});
+const pct = (n, d) => d ? Math.round(n / d * 1000) / 10 : 0;
+
+/* ============ questionnaire definition ============ */
+const PARISHES = ["Kingston","St. Andrew","St. Thomas","Portland","St. Mary","St. Ann","Trelawny","St. James","Hanover","Westmoreland","St. Elizabeth","Manchester","Clarendon","St. Catherine"];
+const FAM = {a_lot:"I know a lot about them", little:"I know little about them", name_only:"I recognise the name but know nothing about what they do", never:"I've never heard of that company"};
+const FAM_SHORT = {a_lot:"Know a lot", little:"Know a little", name_only:"Name only", never:"Never heard"};
+const CHANNELS = [["Newspaper","📰"],["Radio","📻"],["Social Media","📱"],["Television","📺"],["Email","✉️"],["Billboard","🪧"],["Transit","🚌"],["YouTube","▶️"],["Event","🎪"],["Nowhere","🚫"]];
+const INS = [["Auto","🚗"],["Property","🏠"],["Commercial","🏢"],["None","🙅"]];
+const QUESTIONS = [
+  {key:"gender", type:"single", title:"First, how do you identify?", hint:"Pick one.", opts:[["Male","👨"],["Female","👩"],["Prefer not to say","🤐"]]},
+  {key:"parish", type:"single", title:"Which parish do you live in?", hint:"Pick one.", opts:PARISHES.map(p=>[p,"📍"]), cols:true},
+  {key:"insurance_types", type:"multi", exclusive:"None", title:"Which types of insurance do you currently have?", hint:"Select all that apply.", opts:INS},
+  {key:"companies", type:"text3", title:"Which companies come to mind when you think of general insurance?", hint:"Auto, property or business cover. Name up to three, whatever comes to mind first."},
+  {key:"known_for", type:"text", title:"What do you think Guardian is best known for?", hint:"A few words is fine. Skip it if nothing comes to mind.", optional:true},
+  {key:"familiarity", type:"single", title:"How familiar are you with Guardian General Insurance?", hint:"Pick the closest match.", opts:Object.entries(FAM).map(([k,v])=>[k,{a_lot:"🌟",little:"🤏",name_only:"👂",never:"❓"}[k],v]), wide:true},
+  {key:"ad_channels", type:"multi", exclusive:"Nowhere", title:"In the past month, where have you seen or heard insurance advertisements?", hint:"Select all that apply.", opts:CHANNELS}
+];
+
+/* ============ data layer (Supabase REST, or local demo mode) ============ */
+const LS = "ip_demo_responses";
+const localRows = () => JSON.parse(localStorage.getItem(LS) || "[]");
+const API = {
+  async submit(row){
+    if (LIVE){
+      const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/survey_responses", {method:"POST", headers:{...H(), Prefer:"return=minimal"}, body:JSON.stringify(row)});
+      if (!r.ok) throw new Error("Could not save your response (" + r.status + ")");
+    } else {
+      const rows = localRows(); rows.unshift({...row, id:crypto.randomUUID(), created_at:new Date().toISOString()});
+      localStorage.setItem(LS, JSON.stringify(rows));
+    }
+  },
+  async fetchAll(pw){
+    if (LIVE){
+      const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/admin_get_responses", {method:"POST", headers:H(), body:JSON.stringify({p_password:pw})});
+      if (!r.ok) throw new Error("bad");
+      return r.json();
+    }
+    if (pw !== "ADMIN") throw new Error("bad");
+    return localRows();
+  }
+};
+
+/* ============ nav ============ */
+const pill = $("#pill");
+function movePill(){ const b = $("#nav button.on"); pill.style.left = b.offsetLeft + "px"; pill.style.width = b.offsetWidth + "px"; }
+function show(v){
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  movePill(); window.scrollTo({top:0, behavior:"smooth"});
+  if (v === "admin") setTimeout(() => $("#pw").focus(), 100);
+}
+$("#nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
+addEventListener("resize", movePill); addEventListener("load", movePill);
+document.fonts && document.fonts.ready.then(movePill);
+movePill();
+
+/* ============ confetti ============ */
+function confetti(){
+  const c = $("#fx"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#2dd4bf","#60a5fa","#a78bfa","#f472b6","#fbbf24"];
+  const ps = Array.from({length:160}, () => ({x:innerWidth/2, y:innerHeight*.45, vx:(Math.random()-.5)*16, vy:-Math.random()*16-4, s:Math.random()*8+4, r:Math.random()*6, vr:(Math.random()-.5)*.4, c:cols[Math.random()*5|0]}));
+  let f = 0;
+  (function tick(){
+    x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6); x.restore(); });
+    if (++f < 150) requestAnimationFrame(tick); else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+/* ============ survey wizard ============ */
+let step = 0, ans = {}, dir = "";
+const reset = () => { step = 0; ans = {companies:["","",""], insurance_types:[], ad_channels:[]}; };
+reset();
+
+$("#start").onclick = () => { $("#welcome").hidden = true; $("#wiz").hidden = false; render(); };
+$("#again").onclick = () => { reset(); $("#done").hidden = true; $("#wiz").hidden = false; render(); };
+$("#back").onclick = () => { if (step > 0){ step--; dir = "back"; render(); } };
+$("#next").onclick = async () => {
+  const q = QUESTIONS[step], msg = validate(q);
+  if (msg){ $("#err").textContent = msg; return; }
+  if (step < QUESTIONS.length - 1){ step++; dir = ""; render(); return; }
+  const btn = $("#next"); btn.disabled = true; btn.textContent = "Sending…";
+  try{
+    await API.submit({
+      gender: ans.gender, parish: ans.parish, insurance_types: ans.insurance_types,
+      companies: ans.companies.map(s => s.trim()).filter(Boolean).slice(0,3),
+      known_for: (ans.known_for || "").trim().slice(0,500) || null,
+      familiarity: ans.familiarity, ad_channels: ans.ad_channels
+    });
+    $("#wiz").hidden = true; $("#done").hidden = false; confetti();
+  }catch(e){ $("#err").textContent = e.message; }
+  btn.disabled = false; btn.textContent = "Submit ✓";
+};
+function validate(q){
+  if (q.type === "text3") return ans.companies.some(s => s.trim()) ? "" : "Please name at least one company.";
+  if (q.optional) return "";
+  const v = ans[q.key];
+  if (q.type === "multi") return v.length ? "" : "Please pick at least one.";
+  return v ? "" : "Please choose an answer to continue.";
+}
+function render(){
+  const q = QUESTIONS[step], n = QUESTIONS.length;
+  $("#bar").style.width = (step / n * 100 + 100 / n * .5) + "%";
+  $("#stepno").textContent = `Question ${step+1} of ${n}`;
+  $("#err").textContent = "";
+  $("#back").style.visibility = step ? "visible" : "hidden";
+  $("#next").textContent = step === n - 1 ? "Submit ✓" : (q.optional && !(ans[q.key]||"").trim() ? "Skip →" : "Next →");
+  let body = "";
+  if (q.type === "single" || q.type === "multi"){
+    const sel = v => q.type === "multi" ? ans[q.key].includes(v) : ans[q.key] === v;
+    body = `<div class="opts ${q.wide ? "one" : ""}">` + q.opts.map(([v,em,label],i) =>
+      `<button type="button" class="opt ${sel(v) ? "sel" : ""}" data-v="${esc(v)}" style="animation-delay:${i*40}ms"><span class="em">${em}</span><span>${esc(label || v)}</span><span class="tick">✓</span></button>`).join("") + `</div>`;
+  } else if (q.type === "text3"){
+    body = `<div class="stack">` + [0,1,2].map(i => `<div class="rank"><b>${i+1}</b><input class="field" data-i="${i}" maxlength="60" placeholder="${["First that comes to mind","Second","Third"][i]}" value="${esc(ans.companies[i])}"></div>`).join("") + `</div>`;
+  } else {
+    body = `<textarea class="field" rows="3" maxlength="500" placeholder="e.g. fast claims, reliability…">${esc(ans[q.key] || "")}</textarea>`;
+  }
+  $("#qbox").innerHTML = `<div class="q ${dir}"><h2>${esc(q.title)}</h2><p class="hint">${esc(q.hint)}</p>${body}</div>`;
+  const first = $("#qbox .field"); if (first && !matchMedia("(pointer:coarse)").matches) first.focus();
+}
+$("#qbox").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const q = QUESTIONS[step], v = b.dataset.v;
+  if (q.type === "single"){
+    ans[q.key] = v; render();
+    setTimeout(() => { if (QUESTIONS[step] === q) $("#next").click(); }, 380);   // auto-advance
+  } else {
+    let a = ans[q.key];
+    if (a.includes(v)) a = a.filter(x => x !== v);
+    else a = v === q.exclusive ? [v] : [...a.filter(x => x !== q.exclusive), v];
+    ans[q.key] = a;
+    document.querySelectorAll("#qbox .opt").forEach(el => el.classList.toggle("sel", a.includes(el.dataset.v)));
+    $("#err").textContent = "";
+  }
+});
+$("#qbox").addEventListener("input", e => {
+  const q = QUESTIONS[step];
+  if (q.type === "text3") ans.companies[+e.target.dataset.i] = e.target.value;
+  else if (q.type === "text"){ ans[q.key] = e.target.value; $("#next").textContent = e.target.value.trim() ? "Next →" : "Skip →"; }
+  $("#err").textContent = "";
+});
+$("#qbox").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") $("#next").click(); });
+
+/* ============ admin gate ============ */
+let PW = "", ROWS = [];
+const doUnlock = async () => {
+  const pw = $("#pw").value; if (!pw) return;
+  const btn = $("#unlock"); btn.disabled = true; btn.textContent = "Checking…";
+  try{
+    ROWS = await API.fetchAll(pw); PW = pw;
+    $("#lock").hidden = true; $("#dash").hidden = false; buildDash();
+  }catch(e){
+    $("#lockerr").textContent = "Incorrect password. Try again.";
+    $("#lock").classList.remove("shake"); void $("#lock").offsetWidth; $("#lock").classList.add("shake");
+  }
+  btn.disabled = false; btn.textContent = "Unlock →";
+};
+$("#unlock").onclick = doUnlock;
+$("#pw").addEventListener("keydown", e => { if (e.key === "Enter") doUnlock(); });
+
+/* ============ analysis ============ */
+const STOP = new Set("the and for with that this they them their are was were has have had its it's from not but you your very more most than also into about who what when which will can get got all any one out our over such only just like very been being well".split(" "));
+function cleanCompany(s){
+  let t = s.toLowerCase().replace(/[^a-z0-9& ]/g," ").replace(/\b(general|insurance|assurance|company|co|ltd|limited|jamaica|ja|the|ins)\b/g," ").replace(/\s+/g," ").trim();
+  if (!t) return "";
+  return t.split(" ").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+}
+const isG = s => /guardian/i.test(s);
+function analyze(rows){
+  const n = rows.length, A = {n};
+  const count = (arrFn) => { const m = {}; rows.forEach(r => arrFn(r).forEach(v => m[v] = (m[v]||0) + 1)); return Object.entries(m).sort((a,b) => b[1]-a[1]); };
+  A.fam = {a_lot:0, little:0, name_only:0, never:0}; rows.forEach(r => A.fam[r.familiarity]++);
+  A.aided = n - A.fam.never;
+  A.recallAny = rows.filter(r => r.companies.some(isG)).length;
+  A.recallFirst = rows.filter(r => r.companies[0] && isG(r.companies[0])).length;
+  A.ins = count(r => r.insurance_types);
+  A.uninsured = rows.filter(r => r.insurance_types.includes("None")).length;
+  A.channels = count(r => r.ad_channels);
+  A.noAds = rows.filter(r => r.ad_channels.includes("Nowhere")).length;
+  const mentions = {}; let totalM = 0;
+  rows.forEach(r => { const seen = new Set(); r.companies.forEach(c => { const k = cleanCompany(c); if (k && !seen.has(k)){ seen.add(k); mentions[k] = (mentions[k]||0) + 1; totalM++; } }); });
+  A.mentions = Object.entries(mentions).sort((a,b) => b[1]-a[1]);
+  A.gRank = A.mentions.findIndex(([k]) => isG(k));
+  const words = {}; let kfN = 0;
+  rows.forEach(r => { if (!r.known_for) return; kfN++; new Set(r.known_for.toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(w => w.length > 2 && !STOP.has(w) && w !== "guardian")).forEach(w => words[w] = (words[w]||0) + 1); });
+  A.words = Object.entries(words).sort((a,b) => b[1]-a[1]).slice(0,16); A.kfN = kfN;
+  A.quotes = rows.filter(r => r.known_for && r.known_for.length > 12).slice(0,6).map(r => r.known_for);
+  const grp = (key) => { const m = {}; rows.forEach(r => { const g = m[r[key]] ||= {n:0, aware:0, deep:0}; g.n++; if (r.familiarity !== "never") g.aware++; if (r.familiarity === "a_lot") g.deep++; }); return Object.entries(m).map(([k,v]) => ({k, ...v, rate:pct(v.aware,v.n), deepRate:pct(v.deep,v.n)})).sort((a,b) => b.n - a.n); };
+  A.byParish = grp("parish"); A.byGender = grp("gender");
+  // channel effectiveness: awareness among those who saw ads on a channel
+  A.chanAware = CHANNELS.filter(([c]) => c !== "Nowhere").map(([c]) => { const s = rows.filter(r => r.ad_channels.includes(c)); return {k:c, n:s.length, rate:pct(s.filter(r => r.familiarity !== "never").length, s.length)}; }).filter(x => x.n >= 3).sort((a,b) => b.rate - a.rate);
+  // insurance holders vs not
+  const ins = rows.filter(r => !r.insurance_types.includes("None")), no = rows.filter(r => r.insurance_types.includes("None"));
+  A.awareIns = pct(ins.filter(r => r.familiarity !== "never").length, ins.length);
+  A.awareNo = pct(no.filter(r => r.familiarity !== "never").length, no.length);
+  A.insights = insights(A);
+  return A;
+}
+function insights(A){
+  const out = [], n = A.n; if (!n) return out;
+  const aw = pct(A.aided, n), rec = pct(A.recallAny, n), first = pct(A.recallFirst, n), deep = pct(A.fam.a_lot, n);
+  out.push({t: aw >= 75 ? "good" : aw >= 50 ? "info" : "warn", e:"🎯", h:`${aw}% have heard of Guardian (aided awareness)`, p:`${A.aided} of ${n} respondents recognise the name; ${pct(A.fam.never,n)}% have never heard of it.`});
+  out.push({t: rec >= 30 ? "good" : "warn", e:"🧠", h:`${rec}% name Guardian without prompting`, p:`Unaided recall is ${rec}%${first ? `, and ${first}% name it first (top of mind)` : ""}. ${aw - rec > 25 ? `The gap versus aided awareness (${(aw-rec).toFixed(1)} pts) means many know the name but don't think of it when considering cover.` : ""}`});
+  const conv = A.aided ? pct(A.fam.a_lot, A.aided) : 0;
+  out.push({t: deep >= 25 ? "good" : "warn", e:"🔍", h:`Only ${deep}% say they know a lot about Guardian`, p:`Of those aware of the brand, ${conv}% understand what it offers; ${pct(A.fam.name_only,n)}% recognise the name but know nothing about the products.`});
+  if (A.mentions.length){ const [k,v] = A.mentions[0]; const g = A.gRank; out.push({t:"info", e:"🏁", h:`${isG(k) ? "Guardian leads" : k + " leads"} share of mind`, p:`${k} is named by ${pct(v,n)}% of respondents. ${g >= 0 ? `Guardian ranks #${g+1} among ${A.mentions.length} companies mentioned.` : "Guardian did not appear in any respondent's top-of-mind list."}`}); }
+  if (A.channels.length){ const real = A.channels.filter(([c]) => c !== "Nowhere"); const top = real.slice(0,3).map(([c,v]) => `${c} (${pct(v,n)}%)`).join(", "); out.push({t:"info", e:"📣", h:`Insurance ads reach people mostly through ${real[0] ? real[0][0] : "—"}`, p:`Top channels: ${top}. ${pct(A.noAds,n)}% saw or heard insurance advertising nowhere in the past month.`}); }
+  if (A.chanAware[0]) out.push({t:"good", e:"🚀", h:`${A.chanAware[0].k} viewers are the most aware`, p:`${A.chanAware[0].rate}% of people who saw ads on ${A.chanAware[0].k} know Guardian (${A.chanAware[0].n} respondents). Consider weighting spend toward channels where awareness is highest.`});
+  const un = pct(A.uninsured, n); out.push({t: un >= 25 ? "warn" : "info", e:"🧭", h:`${un}% hold no insurance`, p:`This is the untapped market. Awareness of Guardian is ${A.awareNo}% among the uninsured versus ${A.awareIns}% among policyholders.`});
+  const ps = A.byParish.filter(p => p.n >= 3); if (ps.length >= 2){ const hi = [...ps].sort((a,b) => b.rate - a.rate)[0], lo = [...ps].sort((a,b) => a.rate - b.rate)[0]; out.push({t:"warn", e:"🗺️", h:`Awareness gap across parishes: ${hi.k} vs ${lo.k}`, p:`${hi.k} is highest at ${hi.rate}% (n=${hi.n}); ${lo.k} is lowest at ${lo.rate}% (n=${lo.n}). Target ${lo.k} for outreach.`}); }
+  if (A.words.length) out.push({t:"info", e:"💬", h:`Guardian is best known for: ${A.words.slice(0,3).map(w => `"${w[0]}"`).join(", ")}`, p:`Most frequent words across ${A.kfN} free-text answers. See the word cloud for the full picture.`});
+  if (n < 30) out.push({t:"warn", e:"⚠️", h:"Small sample", p:`Only ${n} responses so far. Treat percentages as directional until you reach 100+, and be careful with parish-level cuts.`});
+  return out;
+}
+
+/* ============ dashboard ============ */
+let A = null, tab = "overview";
+function bars(list, {max, fmt = v => v + "%", cls = ""} = {}){
+  const m = max ?? Math.max(1, ...list.map(x => x.v));
+  return `<div class="${cls}">` + list.map(x => `<div class="bar"><div class="lab" title="${esc(x.l)}">${esc(x.l)}</div><div class="tr"><i data-w="${x.v / m * 100}" ${x.c ? `style="--c1:${x.c[0]};--c2:${x.c[1]}"` : ""}></i></div><div class="v">${fmt(x.v, x)}</div></div>`).join("") + `</div>`;
+}
+function animate(root){
+  root.querySelectorAll("i[data-w]").forEach(i => requestAnimationFrame(() => requestAnimationFrame(() => i.style.width = i.dataset.w + "%")));
+  root.querySelectorAll("[data-count]").forEach(el => {
+    const to = parseFloat(el.dataset.count), suf = el.dataset.suf || "", dec = to % 1 ? 1 : 0, t0 = performance.now();
+    (function f(t){ const k = Math.min(1, (t - t0) / 1000), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(f); })(t0);
+  });
+}
+function buildDash(){
+  A = analyze(ROWS);
+  const demo = !LIVE ? `<div class="demo-banner">🧪 Demo mode: Supabase isn't configured, so data is stored in this browser only. <button class="cta ghost" style="padding:5px 14px;font-size:.85rem;margin-left:8px" id="seed">Load 60 demo responses</button> <button class="cta ghost" style="padding:5px 14px;font-size:.85rem" id="clear">Clear</button></div>` : "";
+  $("#dash").innerHTML = `${demo}
+    <div class="dash-head"><h2>📊 Results <span class="grad">dashboard</span></h2><div><button class="cta ghost" id="refresh">↻ Refresh</button> <button class="cta ghost" id="lockbtn">Lock 🔒</button></div></div>
+    <div class="tabs2" id="tabs2">${[["overview","✨ Overview"],["insights","💡 Insights"],["analysis","📈 Detailed analysis"],["responses","🗂️ Responses"],["downloads","⬇️ Downloads"]].map(([k,l]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}">${l}</button>`).join("")}</div>
+    <div id="tabbody"></div>`;
+  $("#tabs2").onclick = e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; document.querySelectorAll("#tabs2 button").forEach(x => x.classList.toggle("on", x === b)); drawTab(); };
+  $("#refresh").onclick = async () => { try{ ROWS = await API.fetchAll(PW); buildDash(); }catch{ alert("Refresh failed"); } };
+  $("#lockbtn").onclick = () => { PW = ""; ROWS = []; $("#dash").hidden = true; $("#lock").hidden = false; $("#pw").value = ""; $("#lockerr").textContent = ""; };
+  if ($("#seed")) $("#seed").onclick = () => { seedDemo(); ROWS = localRows(); buildDash(); };
+  if ($("#clear")) $("#clear").onclick = () => { if (confirm("Delete all local demo responses?")){ localStorage.removeItem(LS); ROWS = []; buildDash(); } };
+  drawTab();
+}
+const COL = {a_lot:["#2dd4bf","#34d399"], little:["#60a5fa","#2dd4bf"], name_only:["#a78bfa","#60a5fa"], never:["#f472b6","#a78bfa"]};
+function drawTab(){
+  const body = $("#tabbody"); let h = "";
+  if (!A.n){ body.innerHTML = `<div class="glass empty">No responses yet. Share the survey link and results will appear here. 🌱</div>`; return; }
+  const n = A.n;
+  if (tab === "overview"){
+    h += `<div class="kpis">
+      ${kpi(n,"","Total responses")}${kpi(pct(A.aided,n),"%","Aided awareness")}${kpi(pct(A.recallAny,n),"%","Unaided recall")}${kpi(pct(A.fam.a_lot,n),"%","Know Guardian well")}${kpi(pct(A.uninsured,n),"%","Hold no insurance")}</div>
+    <div class="grid2">
+      <div class="glass panel funnel"><h3>Familiarity with Guardian</h3><p class="sub">How well respondents know the brand</p>${bars(Object.keys(FAM).map(k => ({l:FAM_SHORT[k], v:pct(A.fam[k],n), c:COL[k]})), {max:100})}</div>
+      <div class="glass panel"><h3>Where people see insurance ads</h3><p class="sub">% of respondents, past month</p>${bars(A.channels.map(([c,v]) => ({l:c, v:pct(v,n)})), {max:100})}</div>
+      <div class="glass panel"><h3>Top-of-mind companies</h3><p class="sub">% of respondents naming each (unaided)</p>${bars(A.mentions.slice(0,8).map(([c,v]) => ({l:c, v:pct(v,n), c: isG(c) ? ["#fbbf24","#f472b6"] : null})), {max:100})}</div>
+      <div class="glass panel"><h3>Current insurance held</h3><p class="sub">% of respondents</p>${bars(A.ins.map(([c,v]) => ({l:c, v:pct(v,n)})), {max:100})}</div>
+    </div>`;
+  } else if (tab === "insights"){
+    h += `<div class="panel glass"><h3>🔎 Key findings</h3><p class="sub">Generated automatically from the ${n} responses collected so far.</p>${A.insights.map((i,k) => `<div class="insight ${i.t}" style="animation-delay:${k*70}ms"><span class="em">${i.e}</span><div><b>${esc(i.h)}</b><p>${esc(i.p)}</p></div></div>`).join("")}</div>`;
+  } else if (tab === "analysis"){
+    h += `<div class="grid2">
+      <div class="glass panel"><h3>Awareness by parish</h3><p class="sub">% who have heard of Guardian (n in brackets; under 3 is unreliable)</p>${bars(A.byParish.map(p => ({l:`${p.k} (${p.n})`, v:p.rate})), {max:100})}</div>
+      <div class="glass panel"><h3>Awareness by gender</h3><p class="sub">% who have heard of Guardian</p>${bars(A.byGender.map(p => ({l:`${p.k} (${p.n})`, v:p.rate})), {max:100})}
+        <h3 style="margin-top:22px">Awareness by insurance status</h3><p class="sub">% who have heard of Guardian</p>${bars([{l:"Has insurance", v:A.awareIns},{l:"No insurance", v:A.awareNo}], {max:100})}</div>
+      <div class="glass panel"><h3>Awareness by ad channel seen</h3><p class="sub">Among people who saw ads on each channel (3+ people)</p>${A.chanAware.length ? bars(A.chanAware.map(c => ({l:`${c.k} (${c.n})`, v:c.rate})), {max:100}) : '<p class="sub">Not enough data yet.</p>'}</div>
+      <div class="glass panel"><h3>Share of mind: all companies</h3><p class="sub">Number of respondents naming each</p>${bars(A.mentions.slice(0,12).map(([c,v]) => ({l:c, v, c:isG(c) ? ["#fbbf24","#f472b6"] : null})), {fmt:v => v})}</div>
+    </div>
+    <div class="glass panel"><h3>What Guardian is best known for</h3><p class="sub">Most common words in ${A.kfN} free-text answers</p>${A.words.length ? `<div class="cloud">${A.words.map(([w,c],i) => `<span style="font-size:${.85 + c / A.words[0][1] * 1.1}rem;animation-delay:${i*50}ms">${esc(w)} <small style="color:var(--mute)">${c}</small></span>`).join("")}</div>` : '<p class="sub">No text answers yet.</p>'}
+      ${A.quotes.length ? `<h3 style="margin:18px 0 8px">In their words</h3>${A.quotes.map(q => `<div class="insight info"><span class="em">❝</span><div><p style="color:var(--text)">${esc(q)}</p></div></div>`).join("")}` : ""}</div>`;
+  } else if (tab === "responses"){
+    h += `<div class="glass panel"><div class="dash-head" style="margin-bottom:10px"><div><h3>All responses</h3><p class="sub" style="margin:0">${n} total, newest first</p></div><input class="field search" id="q" placeholder="🔍 Search responses…"></div><div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Gender</th><th>Parish</th><th>Has</th><th>Companies named</th><th>Best known for</th><th>Familiarity</th><th>Ads seen</th></tr></thead><tbody id="rb"></tbody></table></div></div>`;
+  } else {
+    h += `<div class="dl">
+      ${dl("csv","📄","Responses (CSV)","Every raw response. Opens in Excel or Sheets.")}
+      ${dl("sum","📊","Summary tables (CSV)","All aggregated metrics in one file.")}
+      ${dl("md","💡","Insights (Markdown)","Key findings as plain text for emails or slides.")}
+      ${dl("html","🖨️","Full report (HTML)","Charts and insights. Open and Print → Save as PDF.")}
+      ${dl("json","🧩","Raw data (JSON)","For further analysis in code.")}</div>`;
+  }
+  body.innerHTML = h; animate(body);
+  if (tab === "responses"){ const draw = (f = "") => { $("#rb").innerHTML = ROWS.filter(r => JSON.stringify(r).toLowerCase().includes(f)).map(r => `<tr><td>${new Date(r.created_at).toLocaleDateString()}</td><td>${esc(r.gender)}</td><td>${esc(r.parish)}</td><td>${r.insurance_types.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</td><td>${r.companies.map(esc).join(", ")}</td><td>${esc(r.known_for || "")}</td><td>${esc(FAM_SHORT[r.familiarity])}</td><td>${r.ad_channels.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</td></tr>`).join("") || `<tr><td colspan=8 class="empty">No matches</td></tr>`; }; draw(); $("#q").oninput = e => draw(e.target.value.toLowerCase()); }
+  if (tab === "downloads") body.querySelectorAll(".dlc").forEach(b => b.onclick = () => download(b.dataset.k));
+}
+const kpi = (v, suf, l) => `<div class="glass kpi"><div class="n" data-count="${v}" data-suf="${suf}">0${suf}</div><div class="l">${l}</div></div>`;
+const dl = (k, e, b, s) => `<button class="glass dlc" data-k="${k}"><span class="em">${e}</span><b>${b}</b><span>${s}</span></button>`;
+
+/* ============ downloads ============ */
+const csvCell = v => { v = Array.isArray(v) ? v.join("; ") : (v ?? ""); v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+const toCSV = rows => rows.map(r => r.map(csvCell).join(",")).join("\r\n");
+function save(name, mime, text){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type:mime})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function summaryRows(){
+  const n = A.n, r = [["Section","Metric","Count","Percent"]];
+  r.push(["Overview","Total responses",n,""],["Overview","Aided awareness",A.aided,pct(A.aided,n)],["Overview","Unaided recall of Guardian",A.recallAny,pct(A.recallAny,n)],["Overview","Guardian named first",A.recallFirst,pct(A.recallFirst,n)]);
+  Object.keys(FAM).forEach(k => r.push(["Familiarity", FAM_SHORT[k], A.fam[k], pct(A.fam[k],n)]));
+  A.ins.forEach(([k,v]) => r.push(["Insurance held", k, v, pct(v,n)]));
+  A.channels.forEach(([k,v]) => r.push(["Ad channels seen", k, v, pct(v,n)]));
+  A.mentions.forEach(([k,v]) => r.push(["Companies named", k, v, pct(v,n)]));
+  A.byParish.forEach(p => r.push(["Awareness by parish", `${p.k} (n=${p.n})`, p.aware, p.rate]));
+  A.byGender.forEach(p => r.push(["Awareness by gender", `${p.k} (n=${p.n})`, p.aware, p.rate]));
+  A.words.forEach(([w,c]) => r.push(["Keywords: best known for", w, c, pct(c,A.kfN)]));
+  return r;
+}
+function insightsMD(){ return `# Insurance awareness survey: key findings\n\n_${A.n} responses, generated ${new Date().toLocaleString()}_\n\n` + A.insights.map(i => `## ${i.e} ${i.h}\n${i.p}\n`).join("\n"); }
+function reportHTML(){
+  const n = A.n, b = (l, v, c) => `<tr><td style="width:34%">${esc(l)}</td><td><div style="background:#e5e7eb;border-radius:9px;height:16px"><div style="width:${Math.min(100,v)}%;background:${c||"#14b8a6"};height:16px;border-radius:9px"></div></div></td><td style="width:60px;text-align:right">${v}%</td></tr>`;
+  const sec = (t, rows) => `<h2>${t}</h2><table>${rows.join("")}</table>`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Insurance awareness report</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:30px auto;padding:0 20px;color:#111827}h1{font-size:2rem}h2{margin-top:30px;border-bottom:2px solid #14b8a6;padding-bottom:4px}table{width:100%;border-collapse:collapse}td{padding:5px 8px;font-size:.92rem}.k{display:flex;gap:14px;flex-wrap:wrap}.k div{flex:1;min-width:130px;background:#f0fdfa;border-radius:12px;padding:14px}.k b{font-size:1.8rem;display:block}.i{margin:10px 0;padding:10px 14px;border-left:4px solid #14b8a6;background:#f9fafb}@media print{body{margin:0}}</style></head><body><h1>🛡️ Insurance awareness survey report</h1><p>${n} responses · generated ${new Date().toLocaleDateString()}</p>
+  <div class="k"><div><b>${pct(A.aided,n)}%</b>Aided awareness</div><div><b>${pct(A.recallAny,n)}%</b>Unaided recall</div><div><b>${pct(A.fam.a_lot,n)}%</b>Know well</div><div><b>${pct(A.uninsured,n)}%</b>Uninsured</div></div>
+  <h2>Key findings</h2>${A.insights.map(i => `<div class="i"><b>${i.e} ${esc(i.h)}</b><br>${esc(i.p)}</div>`).join("")}
+  ${sec("Familiarity with Guardian", Object.keys(FAM).map(k => b(FAM_SHORT[k], pct(A.fam[k],n))))}
+  ${sec("Top-of-mind companies", A.mentions.slice(0,10).map(([c,v]) => b(c, pct(v,n), isG(c) ? "#f59e0b" : null)))}
+  ${sec("Ad channels seen", A.channels.map(([c,v]) => b(c, pct(v,n))))}
+  ${sec("Insurance held", A.ins.map(([c,v]) => b(c, pct(v,n))))}
+  ${sec("Awareness by parish", A.byParish.map(p => b(`${p.k} (n=${p.n})`, p.rate)))}
+  ${sec("Awareness by gender", A.byGender.map(p => b(`${p.k} (n=${p.n})`, p.rate)))}
+  ${A.words.length ? `<h2>Best known for (keywords)</h2><p>${A.words.map(([w,c]) => esc(w) + " (" + c + ")").join(" · ")}</p>` : ""}
+  </body></html>`;
+}
+function download(k){
+  const d = new Date().toISOString().slice(0,10);
+  if (k === "csv") save(`responses-${d}.csv`, "text/csv", toCSV([["id","submitted_at","gender","parish","insurance_held","companies_named","best_known_for","familiarity","ad_channels"], ...ROWS.map(r => [r.id, r.created_at, r.gender, r.parish, r.insurance_types, r.companies, r.known_for, FAM_SHORT[r.familiarity], r.ad_channels])]));
+  if (k === "sum") save(`summary-${d}.csv`, "text/csv", toCSV(summaryRows()));
+  if (k === "md") save(`insights-${d}.md`, "text/markdown", insightsMD());
+  if (k === "html") save(`report-${d}.html`, "text/html", reportHTML());
+  if (k === "json") save(`responses-${d}.json`, "application/json", JSON.stringify(ROWS, null, 2));
+}
+
+/* ============ demo seed ============ */
+function seedDemo(){
+  const pick = a => a[Math.random() * a.length | 0], rows = localRows();
+  const cos = ["Sagicor","Advantage General","Fosrich","Guardian General","Jamaica National","ICWI","Beacon","Sagicor","Guardian","Advantage"];
+  const known = ["fast claims","motor insurance","big company","good customer service","reliable and trusted","reasonable premiums","life insurance","auto cover","claims payout","television ads"];
+  for (let i = 0; i < 60; i++){
+    const p = Math.random(), fam = p < .12 ? "never" : p < .4 ? "name_only" : p < .8 ? "little" : "a_lot";
+    const ins = Math.random() < .3 ? ["None"] : ["Auto","Property","Commercial"].filter(() => Math.random() < .5);
+    const ch = Math.random() < .08 ? ["Nowhere"] : CHANNELS.map(c => c[0]).filter(c => c !== "Nowhere" && Math.random() < (["Radio","Social Media","Television"].includes(c) ? .6 : .2));
+    rows.push({id:crypto.randomUUID(), created_at:new Date(Date.now() - Math.random() * 6e8).toISOString(), gender:pick(["Male","Female","Female","Male","Prefer not to say"]), parish:pick(PARISHES), insurance_types:ins.length ? ins : ["Auto"], companies:[pick(cos),pick(cos),pick(cos)], known_for:Math.random() < .7 ? pick(known) : null, familiarity:fam, ad_channels:ch.length ? ch : ["Radio"]});
+  }
+  localStorage.setItem(LS, JSON.stringify(rows));
+}
+</script>
+</body>
+</html>
