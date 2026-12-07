@@ -199,6 +199,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const CFG = window.SURVEY_CONFIG || {};
 const LIVE = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
 const H = () => ({apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json"});
+const rnd = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 const pct = (n, d) => d ? Math.round(n / d * 1000) / 10 : 0;
 
 /* ============ questionnaire definition ============ */
@@ -259,7 +260,7 @@ movePill();
 function confetti(){
   const c = $("#fx"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
   const cols = ["#2dd4bf","#60a5fa","#a78bfa","#f472b6","#fbbf24"];
-  const ps = Array.from({length:160}, () => ({x:innerWidth/2, y:innerHeight*.45, vx:(Math.random()-.5)*16, vy:-Math.random()*16-4, s:Math.random()*8+4, r:Math.random()*6, vr:(Math.random()-.5)*.4, c:cols[Math.random()*5|0]}));
+  const ps = Array.from({length:160}, () => ({x:innerWidth/2, y:innerHeight*.45, vx:(rnd()-.5)*16, vy:-rnd()*16-4, s:rnd()*8+4, r:rnd()*6, vr:(rnd()-.5)*.4, c:cols[rnd()*5|0]}));
   let f = 0;
   (function tick(){
     x.clearRect(0,0,c.width,c.height);
@@ -527,14 +528,14 @@ function download(k){
 
 /* ============ demo seed ============ */
 function seedDemo(){
-  const pick = a => a[Math.random() * a.length | 0], rows = localRows();
+  const pick = a => a[rnd() * a.length | 0], rows = localRows();
   const cos = ["Sagicor","Advantage General","Fosrich","Guardian General","Jamaica National","ICWI","Beacon","Sagicor","Guardian","Advantage"];
   const known = ["fast claims","motor insurance","big company","good customer service","reliable and trusted","reasonable premiums","life insurance","auto cover","claims payout","television ads"];
   for (let i = 0; i < 60; i++){
-    const p = Math.random(), fam = p < .12 ? "never" : p < .4 ? "name_only" : p < .8 ? "little" : "a_lot";
-    const ins = Math.random() < .3 ? ["None"] : ["Auto","Property","Commercial"].filter(() => Math.random() < .5);
-    const ch = Math.random() < .08 ? ["Nowhere"] : CHANNELS.map(c => c[0]).filter(c => c !== "Nowhere" && Math.random() < (["Radio","Social Media","Television"].includes(c) ? .6 : .2));
-    rows.push({id:crypto.randomUUID(), created_at:new Date(Date.now() - Math.random() * 6e8).toISOString(), gender:pick(["Male","Female","Female","Male","Prefer not to say"]), parish:pick(PARISHES), insurance_types:ins.length ? ins : ["Auto"], companies:[pick(cos),pick(cos),pick(cos)], known_for:Math.random() < .7 ? pick(known) : null, familiarity:fam, ad_channels:ch.length ? ch : ["Radio"]});
+    const p = rnd(), fam = p < .12 ? "never" : p < .4 ? "name_only" : p < .8 ? "little" : "a_lot";
+    const ins = rnd() < .3 ? ["None"] : ["Auto","Property","Commercial"].filter(() => rnd() < .5);
+    const ch = rnd() < .08 ? ["Nowhere"] : CHANNELS.map(c => c[0]).filter(c => c !== "Nowhere" && rnd() < (["Radio","Social Media","Television"].includes(c) ? .6 : .2));
+    rows.push({id:crypto.randomUUID(), created_at:new Date(Date.now() - rnd() * 6e8).toISOString(), gender:pick(["Male","Female","Female","Male","Prefer not to say"]), parish:pick(PARISHES), insurance_types:ins.length ? ins : ["Auto"], companies:[pick(cos),pick(cos),pick(cos)], known_for:rnd() < .7 ? pick(known) : null, familiarity:fam, ad_channels:ch.length ? ch : ["Radio"]});
   }
   localStorage.setItem(LS, JSON.stringify(rows));
 }
