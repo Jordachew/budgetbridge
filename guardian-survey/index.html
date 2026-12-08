@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance Awareness Survey</title>
+<meta name="description" content="A 2-minute survey on general insurance in Jamaica.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14z' fill='%23f5a524'/%3E%3Cpath d='m22 33 7 7 14-16' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b2545; --navy2:#13407e; --blue:#1d6fe5; --blue-d:#1558bd; --blue-soft:#e6efff;
+  --gold:#f5a524; --teal:#12a594; --green:#1b9c6b; --rose:#d9485f; --violet:#6d5bd0;
+  --bg:#edf1f8; --surface:#fff; --text:#1c2a3f; --mute:#5f6f89; --line:#d9e0ec; --line2:#eef2f8;
+  --r:14px; --sh:0 1px 2px rgba(11,37,69,.06),0 8px 24px rgba(11,37,69,.07);
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;padding:0 clamp(16px,4vw,48px);position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.08rem;letter-spacing:.2px}
+.brand svg{width:30px;height:30px}
+nav{display:flex;gap:4px;height:100%}
+nav button{border:0;background:none;color:#a9bbd8;font:inherit;font-weight:600;font-size:.93rem;padding:0 18px;height:100%;cursor:pointer;border-bottom:3px solid transparent;transition:color .15s,background .15s}
+nav button:hover{color:#fff;background:rgba(255,255,255,.06)}
+nav button.on{color:#fff;border-bottom-color:var(--gold)}
+.pill{display:none}
+.band{height:230px;margin-bottom:-170px;background:radial-gradient(900px 300px at 85% -40%,rgba(29,111,229,.55),transparent 70%),linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-60px;top:-90px;width:380px;height:380px;border-radius:50%;border:56px solid rgba(255,255,255,.05)}
+body.is-admin .band{height:0;margin:0}
+main{max-width:940px;margin:0 auto;padding:clamp(20px,3vw,34px) clamp(16px,4vw,28px) 80px;position:relative}
+.view{display:none}.view.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.glass{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+/* welcome */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;padding:0;overflow:hidden}
+.hero-copy{padding:clamp(28px,5vw,52px)}
+.hero-art{background:radial-gradient(260px 220px at 70% 25%,rgba(245,165,36,.22),transparent 70%),linear-gradient(160deg,var(--navy),var(--navy2) 70%,var(--blue));display:grid;place-items:center;min-height:300px;position:relative;overflow:hidden}
+.hero-art svg{width:min(78%,300px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+#w-emoji,.lock h2+p.ghost{display:none}
+.hero h1{font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.12;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:0 0 14px}
+.grad{color:var(--blue)}
+.hero p{color:var(--mute);max-width:520px;margin:0 0 22px;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;background:var(--blue-soft);font-size:.85rem;color:var(--navy2);font-weight:600}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.cta{border:0;font:inherit;font-weight:600;font-size:1rem;padding:12px 26px;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 1px 2px rgba(11,37,69,.25),0 6px 16px rgba(29,111,229,.28);transition:background .15s,transform .15s,box-shadow .15s}
+.cta:hover:not(:disabled){background:var(--blue-d);transform:translateY(-1px);box-shadow:0 2px 4px rgba(11,37,69,.25),0 10px 22px rgba(29,111,229,.34)}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.cta.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.cta.ghost:hover:not(:disabled){background:var(--line2);border-color:#bfcadf;transform:none;box-shadow:none}
+/* wizard */
+.wiz{padding:clamp(22px,4vw,40px);min-height:430px;border-top:4px solid var(--blue)}
+.prog{height:6px;background:var(--line2);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:99px;transition:width .45s ease}
+.stepno{color:var(--blue);font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.q{animation:slideIn .35s ease}
+.q.back{animation-name:slideBack}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px)}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-28px)}}
+.q h2{font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.28;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:-.01em}
+.q .hint{color:var(--mute);margin-bottom:22px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;counter-reset:opt}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;font-weight:500;color:var(--text);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
+.opt::before{counter-increment:opt;content:counter(opt,upper-alpha);flex:none;width:28px;height:28px;border-radius:8px;background:var(--blue-soft);color:var(--blue-d);display:grid;place-items:center;font-size:.8rem;font-weight:700;transition:.15s}
+.opt .em{display:none}
+.opt:hover{border-color:#9bbcf0;background:#fbfdff;transform:translateY(-1px);box-shadow:0 4px 12px rgba(29,111,229,.1)}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 3px rgba(29,111,229,.14)}
+.opt.sel::before{background:var(--blue);color:#fff}
+.opt .tick{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid #c3cde0;display:grid;place-items:center;font-size:.74rem;color:transparent;flex:none;transition:.15s}
+.opt.sel .tick{background:var(--blue);border-color:var(--blue);color:#fff}
+.field{width:100%;font:inherit;color:var(--text);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;outline:0;transition:border-color .15s,box-shadow .15s}
+.field:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,111,229,.14)}
+.field::placeholder{color:#97a4bb}
+.stack{display:grid;gap:12px}
+.rank{display:flex;gap:12px;align-items:center}
+.rank b{width:32px;height:32px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none;font-size:.9rem}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.err{color:var(--rose);font-size:.9rem;min-height:1.2em;margin-top:10px;font-weight:500}
+.thanks{text-align:center;padding:clamp(36px,6vw,66px) 20px;border-top:4px solid var(--green)}
+.thanks .big{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.9rem;font-weight:700;margin:0 auto 18px;box-shadow:0 0 0 8px rgba(27,156,107,.14)}
+.thanks h2{font-size:1.8rem;font-weight:800;color:var(--navy);margin:6px 0 10px}
+/* admin */
+.lock{max-width:430px;margin:36px auto;padding:36px;text-align:center}
+.lock .ico{display:block;width:60px;height:60px;border-radius:50%;margin:0 auto 14px;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/28px no-repeat;box-shadow:0 0 0 8px var(--blue-soft)}
+.lock h2{color:var(--navy)}
+.lock input{margin:18px 0 12px;text-align:center}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.dash-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 18px}
+.dash-head h2{font-size:1.55rem;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.dash-head .cta{padding:9px 18px;font-size:.9rem}
+.tabs2{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:var(--sh)}
+.tabs2 button{font:inherit;font-weight:600;font-size:.9rem;color:var(--mute);background:none;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;transition:.15s}
+.tabs2 button:hover{color:var(--navy);background:var(--line2)}
+.tabs2 button.on{background:var(--navy);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.kpi{padding:18px 20px;border-top:4px solid var(--blue);position:relative}
+.kpi:nth-child(2){border-top-color:var(--teal)}.kpi:nth-child(3){border-top-color:var(--gold)}.kpi:nth-child(4){border-top-color:var(--violet)}.kpi:nth-child(5){border-top-color:var(--rose)}
+.kpi .n{font-size:2.1rem;font-weight:800;line-height:1.1;color:var(--navy);letter-spacing:-.02em}
+.kpi .l{color:var(--mute);font-size:.84rem;margin-top:4px;font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.panel{padding:22px 24px;margin-bottom:16px}
+.panel h3{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:3px}
+.panel .sub{color:var(--mute);font-size:.85rem;margin-bottom:14px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 54px;align-items:center;gap:10px;margin:10px 0;font-size:.9rem}
+.bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.bar .tr{height:12px;border-radius:99px;background:var(--line2);overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),#4f95f2);transition:width .9s cubic-bezier(.2,.9,.2,1)}
+.bar .v{text-align:right;color:var(--navy);font-weight:600;font-variant-numeric:tabular-nums}
+.insight{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-radius:12px;background:#fafbfe;border:1px solid var(--line);margin-bottom:10px}
+.insight .em{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.95rem;background:var(--blue)}
+.insight.good .em{background:var(--green)}.insight.warn .em{background:var(--gold);color:#4a2f00}.insight.info .em{background:var(--blue)}
+.insight.good .em::before{content:"\2713"}.insight.warn .em::before{content:"!"}.insight.info .em::before{content:"i"}
+.insight b{display:block;margin-bottom:2px;color:var(--navy)}
+.insight p{color:var(--mute);font-size:.93rem}
+.cloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+.cloud span{background:var(--blue-soft);color:var(--navy2);border-radius:99px;padding:5px 14px;font-weight:600}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl th,.tbl td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+.tbl th{color:#fff;font-size:.74rem;text-transform:uppercase;letter-spacing:.6px;font-weight:600;position:sticky;top:0;background:var(--navy)}
+.tbl tbody tr:nth-child(even) td{background:#f8fafd}
+.tbl tr:hover td{background:var(--blue-soft)!important}
+.scroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tag{display:inline-block;background:var(--blue-soft);color:var(--navy2);border-radius:99px;padding:1px 9px;margin:1px 3px 1px 0;font-size:.76rem;font-weight:500;white-space:nowrap}
+.tag.test{background:#fff1d1;color:#7a4b00}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.dlc{padding:18px 20px;text-align:left;font:inherit;color:var(--text);cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.dlc:hover{border-color:var(--blue);transform:translateY(-2px)}
+.dlc .em{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.4px}
+.dlc[data-k="csv"] .em::before{content:"CSV"}.dlc[data-k="sum"] .em::before{content:"SUM";}.dlc[data-k="md"] .em::before{content:"MD"}.dlc[data-k="html"] .em::before{content:"PDF"}.dlc[data-k="json"] .em::before{content:"JSON"}
+.dlc[data-k="sum"] .em{background:var(--teal)}.dlc[data-k="md"] .em{background:var(--violet)}.dlc[data-k="html"] .em{background:var(--rose)}.dlc[data-k="json"] .em{background:#475569}.dlc[data-k="csv"] .em{background:var(--blue)}
+.dlc b{display:block;margin:10px 0 2px;color:var(--navy)}.dlc span:not(.em){color:var(--mute);font-size:.86rem}
+.demo-banner{background:#fff6dd;border:1px solid #f1d58a;color:#7a4b00;padding:11px 16px;border-radius:10px;font-size:.88rem;margin-bottom:16px}
+.search{max-width:320px}
+.empty{text-align:center;color:var(--mute);padding:40px}
+.ed h3{margin:0 0 4px}.ed .sub{margin:0 0 14px}
+.edcard{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:14px;margin:10px 0;background:#fafbfe}
+.edrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}.edrow label{font-size:.82rem;color:var(--mute);display:block;margin-bottom:3px;font-weight:500}
+.edcol{flex:1;min-width:200px}.sm{padding:5px 12px!important;font-size:.84rem!important}.okmsg{color:var(--green);font-weight:500}
+textarea.field{resize:vertical}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{order:-1;min-height:170px}.hero-art svg{width:130px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:620px){header{height:auto;min-height:56px;flex-wrap:wrap;padding-top:6px}nav button{padding:10px 12px;height:44px}.bar{grid-template-columns:90px 1fr 46px}.band{height:200px;margin-bottom:-150px}}
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14z" fill="#f5a524"/><path d="m22 33 7 7 14-16" stroke="#0b2545" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Insurance Pulse</span>
+  </div>
+  <nav id="nav">
+    <span class="pill" id="pill"></span>
+    <button data-v="survey" class="on"> Survey</button>
+    <button data-v="admin"> Results</button>
+  </nav>
+</header>
+<div class="band" aria-hidden="true"></div>
+
+<main>
+  <!-- SURVEY -->
+  <section class="view on" id="v-survey">
+    <div id="welcome" class="glass hero"><div class="hero-copy"><div style="font-size:3.4rem" aria-hidden="true" id="w-emoji"></div>
+      <h1><span id="w-a">What do you know about</span> <span class="grad" id="w-b">insurance?</span></h1>
+      <p id="w-intro">Help us understand how people in Jamaica think about general insurance. It takes about two minutes and your answers are anonymous.</p>
+      <div class="chips" id="w-chips"><span class="chip">About 2 minutes</span><span class="chip">Anonymous</span><span class="chip">7 questions</span></div>
+      <button class="cta" id="start">Start survey</button></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 280 260" fill="none"><circle cx="140" cy="130" r="112" fill="#fff" fill-opacity=".07"/><circle cx="140" cy="130" r="78" fill="#fff" fill-opacity=".08"/><path d="M140 26 52 62v62c0 58 38 98 88 112 50-14 88-54 88-112V62z" fill="#fff"/><path d="M140 26 52 62v62c0 58 38 98 88 112z" fill="#e6efff"/><path d="m100 130 28 28 52-60" stroke="#1d6fe5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><rect x="204" y="150" width="14" height="34" rx="3" fill="#f5a524"/><rect x="224" y="130" width="14" height="54" rx="3" fill="#f5a524" fill-opacity=".8"/><rect x="244" y="108" width="14" height="76" rx="3" fill="#f5a524" fill-opacity=".6"/></svg></div></div>
+    <div id="wiz" class="glass wiz" hidden>
+      <div class="prog"><i id="bar"></i></div>
+      <div class="stepno" id="stepno"></div>
+      <div id="qbox"></div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="nav"><button class="cta ghost" id="back">← Back</button><button class="cta" id="next">Next →</button></div>
+    </div>
+    <div id="done" class="glass thanks" hidden>
+      <div class="big">&#10003;</div>
+      <h2 id="t-title">Thank you</h2>
+      <p id="t-text" style="color:var(--mute);max-width:440px;margin:0 auto 22px">Your response has been recorded. Thank you for helping us understand how insurance is viewed across Jamaica.</p>
+      <button class="cta ghost" id="again">Submit another response</button>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="view" id="v-admin">
+    <div id="lock" class="glass lock">
+      <div class="ico"></div>
+      <h2 style="margin-top:8px">Admin area</h2>
+      <p style="color:var(--mute)">Enter the password to view responses and analysis.</p>
+      <input class="field" id="pw" type="password" placeholder="Password" autocomplete="current-password">
+      <div class="err" id="lockerr"></div>
+      <button class="cta" id="unlock">Unlock →</button>
+    </div>
+    <div id="dash" hidden></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+/* ============ helpers ============ */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CFG = window.SURVEY_CONFIG || {};
+const LIVE = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
+const H = () => ({apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json"});
+const rnd = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
+const pct = (n, d) => d ? Math.round(n / d * 1000) / 10 : 0;
+
+/* ============ questionnaire definition ============ */
+const PARISHES = ["Kingston","St. Andrew","St. Thomas","Portland","St. Mary","St. Ann","Trelawny","St. James","Hanover","Westmoreland","St. Elizabeth","Manchester","Clarendon","St. Catherine"];
+const FAM = {a_lot:"I know a lot about them", little:"I know little about them", name_only:"I recognise the name but know nothing about what they do", never:"I've never heard of that company"};
+const FAM_SHORT = {a_lot:"Know a lot", little:"Know a little", name_only:"Name only", never:"Never heard"};
+const CHANNELS = [["Newspaper",""],["Radio",""],["Social Media",""],["Television",""],["Email",""],["Billboard",""],["Transit",""],["YouTube","▶"],["Event",""],["Nowhere",""]];
+const INS = [["Auto",""],["Property",""],["Commercial",""],["None",""]];
+const BASE_QUESTIONS = [
+  {key:"gender", type:"single", title:"First, how do you identify?", hint:"Pick one.", opts:[["Male",""],["Female",""],["Prefer not to say",""]]},
+  {key:"parish", type:"single", title:"Which parish do you live in?", hint:"Pick one.", opts:PARISHES.map(p=>[p,""]), cols:true},
+  {key:"insurance_types", type:"multi", exclusive:"None", title:"Which types of insurance do you currently have?", hint:"Select all that apply.", opts:INS},
+  {key:"companies", type:"text3", title:"Which companies come to mind when you think of general insurance?", hint:"Auto, property or business cover. Name up to three, whatever comes to mind first."},
+  {key:"known_for", type:"text", title:"What do you think Guardian is best known for?", hint:"A few words is fine. Skip it if nothing comes to mind.", optional:true, ph:"e.g. fast claims, reliability…"},
+  {key:"familiarity", type:"single", title:"How familiar are you with Guardian General Insurance?", hint:"Pick the closest match.", opts:Object.entries(FAM).map(([k,v])=>[k,{a_lot:"",little:"",name_only:"",never:""}[k],v]), wide:true},
+  {key:"ad_channels", type:"multi", exclusive:"Nowhere", title:"In the past month, where have you seen or heard insurance advertisements?", hint:"Select all that apply.", opts:CHANNELS}
+];
+let QUESTIONS = BASE_QUESTIONS.slice();
+
+/* ============ editable wording (welcome page, thank-you page, question text, extra questions) ============ */
+const DEFAULT_CFG = {
+  welcome: {emoji:"", title_a:"What do you know about", title_b:"insurance?", intro:"Help us understand how people in Jamaica think about general insurance. It takes about two minutes and your answers are anonymous.", chips:["About 2 minutes","Anonymous","{n} questions"], cta:"Start survey"},
+  thanks: {title:"Thank you", text:"Your response has been recorded. Thank you for helping us understand how insurance is viewed across Jamaica."},
+  builtin: {}, custom: [], order: []
+};
+let SC = JSON.parse(JSON.stringify(DEFAULT_CFG));
+const TYPES = {single:"Pick one", multi:"Pick several", text:"Short answer"};
+function mergeCfg(raw){
+  const d = JSON.parse(JSON.stringify(DEFAULT_CFG)), r = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const str = (v, max, f) => typeof v === "string" && v.trim() && v.length <= max ? v : f;
+  const w = r.welcome || {}, t = r.thanks || {};
+  d.welcome = {emoji:str(w.emoji, 8, d.welcome.emoji), title_a:str(w.title_a, 80, d.welcome.title_a), title_b:str(w.title_b, 60, d.welcome.title_b), intro:str(w.intro, 400, d.welcome.intro), cta:str(w.cta, 30, d.welcome.cta),
+    chips:Array.isArray(w.chips) ? w.chips.filter(c => typeof c === "string" && c.trim() && c.length <= 40).slice(0, 4) : d.welcome.chips};
+  d.thanks = {title:str(t.title, 60, d.thanks.title), text:str(t.text, 300, d.thanks.text)};
+  BASE_QUESTIONS.forEach(q => { const b = (r.builtin || {})[q.key]; if (b && typeof b === "object") d.builtin[q.key] = {title:str(b.title, 200, q.title), hint:typeof b.hint === "string" && b.hint.length <= 200 ? b.hint : q.hint}; });
+  d.custom = (Array.isArray(r.custom) ? r.custom : []).slice(0, 10).filter(c => c && /^c[a-z0-9]{3,10}$/.test(c.id) && TYPES[c.type] && typeof c.title === "string" && c.title.trim() && c.title.length <= 200)
+    .map(c => ({id:c.id, type:c.type, title:c.title, hint:typeof c.hint === "string" ? c.hint.slice(0, 200) : "", required:c.required !== false,
+      opts:c.type === "text" ? [] : (Array.isArray(c.opts) ? c.opts.filter(o => typeof o === "string" && o.trim() && o.length <= 60).slice(0, 12) : [])}))
+    .filter(c => c.type === "text" || c.opts.length >= 2);
+  d.order = Array.isArray(r.order) ? r.order.filter(k => typeof k === "string") : [];
+  return d;
+}
+function resolveQuestions(cfg){
+  const all = {};
+  BASE_QUESTIONS.forEach(q => { const b = cfg.builtin[q.key] || {}; all[q.key] = {...q, title:b.title || q.title, hint:b.hint ?? q.hint}; });
+  cfg.custom.forEach(c => { all["x_" + c.id] = {key:"x_" + c.id, custom:true, id:c.id, type:c.type, title:c.title, hint:c.hint, required:c.required, optional:!c.required, opts:c.opts.map(o => [o, ""]), ph:"Type your answer"}; });
+  const order = cfg.order.filter(k => all[k]);
+  Object.keys(all).forEach(k => { if (!order.includes(k)) order.push(k); });
+  return order.map(k => all[k]);
+}
+function applyCfg(){
+  QUESTIONS = resolveQuestions(SC);
+  const w = SC.welcome, n = QUESTIONS.length;
+  $("#w-emoji").textContent = w.emoji; $("#w-a").textContent = w.title_a; $("#w-b").textContent = w.title_b; $("#w-intro").textContent = w.intro; $("#start").textContent = w.cta;
+  $("#w-chips").innerHTML = w.chips.map(c => `<span class="chip">${esc(c.replace("{n}", n))}</span>`).join("");
+  $("#t-title").textContent = SC.thanks.title; $("#t-text").textContent = SC.thanks.text;
+}
+
+/* ============ data layer (Supabase REST, or local demo mode) ============ */
+const LS = "ip_demo_responses";
+const localRows = () => JSON.parse(localStorage.getItem(LS) || "[]");
+const API = {
+  async submit(row){
+    if (LIVE){
+      const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/survey_responses", {method:"POST", headers:{...H(), Prefer:"return=minimal"}, body:JSON.stringify(row)});
+      if (!r.ok) throw new Error("Could not save your response (" + r.status + ")");
+    } else {
+      const rows = localRows(); rows.unshift({...row, id:crypto.randomUUID(), created_at:new Date().toISOString()});
+      localStorage.setItem(LS, JSON.stringify(rows));
+    }
+  },
+  async config(){
+    if (LIVE){
+      const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/get_survey_config", {method:"POST", headers:H(), body:"{}"});
+      if (!r.ok) throw new Error("config");
+      return r.json();
+    }
+    return JSON.parse(localStorage.getItem(LS + "_cfg") || "{}");
+  },
+  async saveConfig(pw, cfg){
+    if (LIVE){
+      const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/admin_save_survey_config", {method:"POST", headers:H(), body:JSON.stringify({p_password:pw, p_config:cfg})});
+      if (!r.ok) throw new Error(r.status === 403 || r.status === 401 ? "Wrong password." : "Could not save (" + r.status + "). Has supabase/schema_v2.sql been run?");
+      return;
+    }
+    localStorage.setItem(LS + "_cfg", JSON.stringify(cfg));
+  },
+  async seedTest(pw){
+    const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/admin_seed_test_responses", {method:"POST", headers:H(), body:JSON.stringify({p_password:pw, p_n:20})});
+    if (!r.ok) throw new Error("Could not add test data (" + r.status + "). Has supabase/schema_v2.sql been run?");
+  },
+  async deleteTest(pw){
+    const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/admin_delete_test_responses", {method:"POST", headers:H(), body:JSON.stringify({p_password:pw})});
+    if (!r.ok) throw new Error("Could not delete test data (" + r.status + ").");
+    return r.json();
+  },
+  async fetchAll(pw){
+    if (LIVE){
+      const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/admin_get_responses", {method:"POST", headers:H(), body:JSON.stringify({p_password:pw})});
+      if (!r.ok) throw new Error("bad");
+      return r.json();
+    }
+    if (pw !== "ADMIN") throw new Error("bad");
+    return localRows();
+  }
+};
+
+/* ============ nav ============ */
+const pill = $("#pill");
+function movePill(){ const b = $("#nav button.on"); pill.style.left = b.offsetLeft + "px"; pill.style.width = b.offsetWidth + "px"; }
+function show(v){
+  document.body.classList.toggle("is-admin", v === "admin");
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  movePill(); window.scrollTo({top:0, behavior:"smooth"});
+  if (v === "admin") setTimeout(() => $("#pw").focus(), 100);
+}
+$("#nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
+addEventListener("resize", movePill); addEventListener("load", movePill);
+document.fonts && document.fonts.ready.then(movePill);
+movePill();
+
+/* ============ survey wizard ============ */
+const boot = (async () => { try{ SC = mergeCfg(await Promise.race([API.config(), new Promise((_, rej) => setTimeout(rej, 2500))])); }catch{ SC = mergeCfg({}); } applyCfg(); reset(); $("#welcome").style.visibility = "visible"; })();
+$("#welcome").style.visibility = "hidden";
+let step = 0, ans = {}, dir = "";
+const reset = () => { step = 0; ans = {companies:["","",""], insurance_types:[], ad_channels:[]}; QUESTIONS.filter(q => q.custom && q.type === "multi").forEach(q => ans[q.key] = []); };
+reset();
+
+$("#start").onclick = () => { $("#welcome").hidden = true; $("#wiz").hidden = false; render(); };
+$("#again").onclick = () => { reset(); $("#done").hidden = true; $("#wiz").hidden = false; render(); };
+$("#back").onclick = () => { if (step > 0){ step--; dir = "back"; render(); } };
+$("#next").onclick = async () => {
+  const q = QUESTIONS[step], msg = validate(q);
+  if (msg){ $("#err").textContent = msg; return; }
+  if (step < QUESTIONS.length - 1){ step++; dir = ""; render(); return; }
+  const btn = $("#next"); btn.disabled = true; btn.textContent = "Sending…";
+  try{
+    const extra = {};
+    QUESTIONS.filter(q => q.custom).forEach(q => { const v = ans[q.key]; if (q.type === "multi"){ if (v && v.length) extra[q.id] = v; } else if (typeof v === "string" && v.trim()) extra[q.id] = v.trim().slice(0,500); });
+    const row = {
+      gender: ans.gender, parish: ans.parish, insurance_types: ans.insurance_types,
+      companies: ans.companies.map(s => s.trim()).filter(Boolean).slice(0,3),
+      known_for: (ans.known_for || "").trim().slice(0,500) || null,
+      familiarity: ans.familiarity, ad_channels: ans.ad_channels
+    };
+    if (Object.keys(extra).length) row.extra = extra;
+    await API.submit(row);
+    $("#wiz").hidden = true; $("#done").hidden = false;
+  }catch(e){ $("#err").textContent = e.message; }
+  btn.disabled = false; btn.textContent = "Submit ✓";
+};
+function validate(q){
+  if (q.type === "text3") return ans.companies.some(s => s.trim()) ? "" : "Please name at least one company.";
+  if (q.optional) return "";
+  const v = ans[q.key];
+  if (q.type === "multi") return v.length ? "" : "Please pick at least one.";
+  return v ? "" : "Please choose an answer to continue.";
+}
+function render(){
+  const q = QUESTIONS[step], n = QUESTIONS.length;
+  $("#bar").style.width = (step / n * 100 + 100 / n * .5) + "%";
+  $("#stepno").textContent = `Question ${step+1} of ${n}`;
+  $("#err").textContent = "";
+  $("#back").style.visibility = step ? "visible" : "hidden";
+  $("#next").textContent = step === n - 1 ? "Submit ✓" : (q.optional && !(ans[q.key]||"").trim() ? "Skip →" : "Next →");
+  let body = "";
+  if (q.type === "single" || q.type === "multi"){
+    const sel = v => q.type === "multi" ? ans[q.key].includes(v) : ans[q.key] === v;
+    body = `<div class="opts ${q.wide ? "one" : ""}">` + q.opts.map(([v,em,label],i) =>
+      `<button type="button" class="opt ${sel(v) ? "sel" : ""}" data-v="${esc(v)}" style="animation-delay:${i*40}ms"><span class="em">${em}</span><span>${esc(label || v)}</span><span class="tick">✓</span></button>`).join("") + `</div>`;
+  } else if (q.type === "text3"){
+    body = `<div class="stack">` + [0,1,2].map(i => `<div class="rank"><b>${i+1}</b><input class="field" data-i="${i}" maxlength="60" placeholder="${["First that comes to mind","Second","Third"][i]}" value="${esc(ans.companies[i])}"></div>`).join("") + `</div>`;
+  } else {
+    body = `<textarea class="field" rows="3" maxlength="500" placeholder="${esc(q.ph || "Type your answer")}">${esc(ans[q.key] || "")}</textarea>`;
+  }
+  $("#qbox").innerHTML = `<div class="q ${dir}"><h2>${esc(q.title)}</h2><p class="hint">${esc(q.hint || "")}</p>${body}</div>`;
+  const first = $("#qbox .field"); if (first && !matchMedia("(pointer:coarse)").matches) first.focus();
+}
+$("#qbox").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const q = QUESTIONS[step], v = b.dataset.v;
+  if (q.type === "single"){
+    ans[q.key] = v; render();
+    setTimeout(() => { if (QUESTIONS[step] === q) $("#next").click(); }, 380);   // auto-advance
+  } else {
+    let a = ans[q.key];
+    if (a.includes(v)) a = a.filter(x => x !== v);
+    else a = v === q.exclusive ? [v] : [...a.filter(x => x !== q.exclusive), v];
+    ans[q.key] = a;
+    document.querySelectorAll("#qbox .opt").forEach(el => el.classList.toggle("sel", a.includes(el.dataset.v)));
+    $("#err").textContent = "";
+  }
+});
+$("#qbox").addEventListener("input", e => {
+  const q = QUESTIONS[step];
+  if (q.type === "text3") ans.companies[+e.target.dataset.i] = e.target.value;
+  else if (q.type === "text"){ ans[q.key] = e.target.value; $("#next").textContent = e.target.value.trim() ? "Next →" : "Skip →"; }
+  $("#err").textContent = "";
+});
+$("#qbox").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") $("#next").click(); });
+
+/* ============ admin gate ============ */
+let PW = "", ROWS = [];
+const doUnlock = async () => {
+  const pw = $("#pw").value; if (!pw) return;
+  const btn = $("#unlock"); btn.disabled = true; btn.textContent = "Checking…";
+  try{
+    ROWS = await API.fetchAll(pw); PW = pw;
+    $("#lock").hidden = true; $("#dash").hidden = false; buildDash();
+  }catch(e){
+    $("#lockerr").textContent = "Incorrect password. Try again.";
+    $("#lock").classList.remove("shake"); void $("#lock").offsetWidth; $("#lock").classList.add("shake");
+  }
+  btn.disabled = false; btn.textContent = "Unlock →";
+};
+$("#unlock").onclick = doUnlock;
+$("#pw").addEventListener("keydown", e => { if (e.key === "Enter") doUnlock(); });
+
+/* ============ analysis ============ */
+const STOP = new Set("the and for with that this they them their are was were has have had its it's from not but you your very more most than also into about who what when which will can get got all any one out our over such only just like very been being well".split(" "));
+function cleanCompany(s){
+  let t = s.toLowerCase().replace(/[^a-z0-9& ]/g," ").replace(/\b(general|insurance|assurance|company|co|ltd|limited|jamaica|ja|the|ins)\b/g," ").replace(/\s+/g," ").trim();
+  if (!t) return "";
+  return t.split(" ").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+}
+const isG = s => /guardian/i.test(s);
+function analyze(rows){
+  const n = rows.length, A = {n};
+  const count = (arrFn) => { const m = {}; rows.forEach(r => arrFn(r).forEach(v => m[v] = (m[v]||0) + 1)); return Object.entries(m).sort((a,b) => b[1]-a[1]); };
+  A.fam = {a_lot:0, little:0, name_only:0, never:0}; rows.forEach(r => A.fam[r.familiarity]++);
+  A.aided = n - A.fam.never;
+  A.recallAny = rows.filter(r => r.companies.some(isG)).length;
+  A.recallFirst = rows.filter(r => r.companies[0] && isG(r.companies[0])).length;
+  A.ins = count(r => r.insurance_types);
+  A.uninsured = rows.filter(r => r.insurance_types.includes("None")).length;
+  A.channels = count(r => r.ad_channels);
+  A.noAds = rows.filter(r => r.ad_channels.includes("Nowhere")).length;
+  const mentions = {}; let totalM = 0;
+  rows.forEach(r => { const seen = new Set(); r.companies.forEach(c => { const k = cleanCompany(c); if (k && !seen.has(k)){ seen.add(k); mentions[k] = (mentions[k]||0) + 1; totalM++; } }); });
+  A.mentions = Object.entries(mentions).sort((a,b) => b[1]-a[1]);
+  A.gRank = A.mentions.findIndex(([k]) => isG(k));
+  const words = {}; let kfN = 0;
+  rows.forEach(r => { if (!r.known_for) return; kfN++; new Set(r.known_for.toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(w => w.length > 2 && !STOP.has(w) && w !== "guardian")).forEach(w => words[w] = (words[w]||0) + 1); });
+  A.words = Object.entries(words).sort((a,b) => b[1]-a[1]).slice(0,16); A.kfN = kfN;
+  A.quotes = rows.filter(r => r.known_for && r.known_for.length > 12).slice(0,6).map(r => r.known_for);
+  const grp = (key) => { const m = {}; rows.forEach(r => { const g = m[r[key]] ||= {n:0, aware:0, deep:0}; g.n++; if (r.familiarity !== "never") g.aware++; if (r.familiarity === "a_lot") g.deep++; }); return Object.entries(m).map(([k,v]) => ({k, ...v, rate:pct(v.aware,v.n), deepRate:pct(v.deep,v.n)})).sort((a,b) => b.n - a.n); };
+  A.byParish = grp("parish"); A.byGender = grp("gender");
+  // channel effectiveness: awareness among those who saw ads on a channel
+  A.chanAware = CHANNELS.filter(([c]) => c !== "Nowhere").map(([c]) => { const s = rows.filter(r => r.ad_channels.includes(c)); return {k:c, n:s.length, rate:pct(s.filter(r => r.familiarity !== "never").length, s.length)}; }).filter(x => x.n >= 3).sort((a,b) => b.rate - a.rate);
+  // insurance holders vs not
+  const ins = rows.filter(r => !r.insurance_types.includes("None")), no = rows.filter(r => r.insurance_types.includes("None"));
+  A.awareIns = pct(ins.filter(r => r.familiarity !== "never").length, ins.length);
+  A.awareNo = pct(no.filter(r => r.familiarity !== "never").length, no.length);
+  A.custom = QUESTIONS.filter(q => q.custom).map(q => {
+    const vals = rows.map(r => r.extra && r.extra[q.id]).filter(v => v !== undefined && v !== null && v !== "");
+    if (q.type === "text") return {q, n:vals.length, texts:vals.slice(0, 8)};
+    const m = {}; vals.forEach(v => (Array.isArray(v) ? v : [v]).forEach(o => m[o] = (m[o] || 0) + 1));
+    return {q, n:vals.length, list:Object.entries(m).sort((a, b) => b[1] - a[1])};
+  });
+  A.tests = rows.filter(r => r.is_test).length;
+  A.insights = insights(A);
+  return A;
+}
+function insights(A){
+  const out = [], n = A.n; if (!n) return out;
+  const aw = pct(A.aided, n), rec = pct(A.recallAny, n), first = pct(A.recallFirst, n), deep = pct(A.fam.a_lot, n);
+  out.push({t: aw >= 75 ? "good" : aw >= 50 ? "info" : "warn", e:"", h:`${aw}% have heard of Guardian (aided awareness)`, p:`${A.aided} of ${n} respondents recognise the name; ${pct(A.fam.never,n)}% have never heard of it.`});
+  out.push({t: rec >= 30 ? "good" : "warn", e:"", h:`${rec}% name Guardian without prompting`, p:`Unaided recall is ${rec}%${first ? `, and ${first}% name it first (top of mind)` : ""}. ${aw - rec > 25 ? `The gap versus aided awareness (${(aw-rec).toFixed(1)} pts) means many know the name but don't think of it when considering cover.` : ""}`});
+  const conv = A.aided ? pct(A.fam.a_lot, A.aided) : 0;
+  out.push({t: deep >= 25 ? "good" : "warn", e:"", h:`Only ${deep}% say they know a lot about Guardian`, p:`Of those aware of the brand, ${conv}% understand what it offers; ${pct(A.fam.name_only,n)}% recognise the name but know nothing about the products.`});
+  if (A.mentions.length){ const [k,v] = A.mentions[0]; const g = A.gRank; out.push({t:"info", e:"", h:`${isG(k) ? "Guardian leads" : k + " leads"} share of mind`, p:`${k} is named by ${pct(v,n)}% of respondents. ${g >= 0 ? `Guardian ranks #${g+1} among ${A.mentions.length} companies mentioned.` : "Guardian did not appear in any respondent's top-of-mind list."}`}); }
+  if (A.channels.length){ const real = A.channels.filter(([c]) => c !== "Nowhere"); const top = real.slice(0,3).map(([c,v]) => `${c} (${pct(v,n)}%)`).join(", "); out.push({t:"info", e:"", h:`Insurance ads reach people mostly through ${real[0] ? real[0][0] : "—"}`, p:`Top channels: ${top}. ${pct(A.noAds,n)}% saw or heard insurance advertising nowhere in the past month.`}); }
+  if (A.chanAware[0]) out.push({t:"good", e:"", h:`${A.chanAware[0].k} viewers are the most aware`, p:`${A.chanAware[0].rate}% of people who saw ads on ${A.chanAware[0].k} know Guardian (${A.chanAware[0].n} respondents). Consider weighting spend toward channels where awareness is highest.`});
+  const un = pct(A.uninsured, n); out.push({t: un >= 25 ? "warn" : "info", e:"", h:`${un}% hold no insurance`, p:`This is the untapped market. Awareness of Guardian is ${A.awareNo}% among the uninsured versus ${A.awareIns}% among policyholders.`});
+  const ps = A.byParish.filter(p => p.n >= 3); if (ps.length >= 2){ const hi = [...ps].sort((a,b) => b.rate - a.rate)[0], lo = [...ps].sort((a,b) => a.rate - b.rate)[0]; out.push({t:"warn", e:"", h:`Awareness gap across parishes: ${hi.k} vs ${lo.k}`, p:`${hi.k} is highest at ${hi.rate}% (n=${hi.n}); ${lo.k} is lowest at ${lo.rate}% (n=${lo.n}). Target ${lo.k} for outreach.`}); }
+  if (A.words.length) out.push({t:"info", e:"", h:`Guardian is best known for: ${A.words.slice(0,3).map(w => `"${w[0]}"`).join(", ")}`, p:`Most frequent words across ${A.kfN} free-text answers. See the word cloud for the full picture.`});
+  if (n < 30) out.push({t:"warn", e:"", h:"Small sample", p:`Only ${n} responses so far. Treat percentages as directional until you reach 100+, and be careful with parish-level cuts.`});
+  return out;
+}
+
+/* ============ dashboard ============ */
+let A = null, tab = "overview";
+function bars(list, {max, fmt = v => v + "%", cls = ""} = {}){
+  const m = max ?? Math.max(1, ...list.map(x => x.v));
+  return `<div class="${cls}">` + list.map(x => `<div class="bar"><div class="lab" title="${esc(x.l)}">${esc(x.l)}</div><div class="tr"><i data-w="${x.v / m * 100}" ${x.c ? `style="background:${x.c}"` : ""}></i></div><div class="v">${fmt(x.v, x)}</div></div>`).join("") + `</div>`;
+}
+function animate(root){
+  root.querySelectorAll("i[data-w]").forEach(i => requestAnimationFrame(() => requestAnimationFrame(() => i.style.width = i.dataset.w + "%")));
+  root.querySelectorAll("[data-count]").forEach(el => {
+    const to = parseFloat(el.dataset.count), suf = el.dataset.suf || "", dec = to % 1 ? 1 : 0, t0 = performance.now();
+    (function f(t){ const k = Math.min(1, (t - t0) / 1000), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(f); })(t0);
+  });
+}
+function buildDash(){
+  A = analyze(ROWS);
+  const demo = !LIVE ? `<div class="demo-banner"> Demo mode: Supabase isn't configured, so data is stored in this browser only. <button class="cta ghost" style="padding:5px 14px;font-size:.85rem;margin-left:8px" id="seed">Load 60 demo responses</button> <button class="cta ghost" style="padding:5px 14px;font-size:.85rem" id="clear">Clear</button></div>` : "";
+  const testBar = LIVE ? `<div class="demo-banner">${A.tests ? ` ${A.tests} of these ${A.n} responses are test data.` : "No test data loaded."} <button class="cta ghost sm" id="addtest" style="margin-left:8px"> Add 20 test responses</button> ${A.tests ? '<button class="cta ghost sm" id="deltest"> Delete test data</button>' : ""} <span id="testmsg" class="okmsg"></span></div>` : "";
+  $("#dash").innerHTML = `${demo}${testBar}
+    <div class="dash-head"><h2> Results dashboard</h2><div><button class="cta" id="editbtn"> Edit survey</button> <button class="cta ghost" id="refresh">↻ Refresh</button> <button class="cta ghost" id="lockbtn">Lock </button></div></div>
+    <div class="tabs2" id="tabs2">${[["overview"," Overview"],["insights"," Insights"],["analysis"," Detailed analysis"],["responses"," Responses"],["downloads"," Downloads"],["edit"," Edit survey"]].map(([k,l]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}">${l}</button>`).join("")}</div>
+    <div id="tabbody"></div>`;
+  $("#tabs2").onclick = e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; document.querySelectorAll("#tabs2 button").forEach(x => x.classList.toggle("on", x === b)); drawTab(); };
+  $("#editbtn").onclick = () => { tab = "edit"; ED = null; document.querySelectorAll("#tabs2 button").forEach(x => x.classList.toggle("on", x.dataset.t === "edit")); drawTab(); };
+  if ($("#addtest")) $("#addtest").onclick = async () => { try{ $("#addtest").disabled = true; await API.seedTest(PW); ROWS = await API.fetchAll(PW); buildDash(); }catch(e){ $("#testmsg").textContent = e.message; $("#testmsg").style.color = "#fca5a5"; $("#addtest").disabled = false; } };
+  if ($("#deltest")) $("#deltest").onclick = async () => { if (!confirm("Delete all " + A.tests + " test responses? Real responses are not touched.")) return; try{ await API.deleteTest(PW); ROWS = await API.fetchAll(PW); buildDash(); }catch(e){ $("#testmsg").textContent = e.message; $("#testmsg").style.color = "#fca5a5"; } };
+  $("#refresh").onclick = async () => { try{ ROWS = await API.fetchAll(PW); buildDash(); }catch{ alert("Refresh failed"); } };
+  $("#lockbtn").onclick = () => { PW = ""; ROWS = []; $("#dash").hidden = true; $("#lock").hidden = false; $("#pw").value = ""; $("#lockerr").textContent = ""; };
+  if ($("#seed")) $("#seed").onclick = () => { seedDemo(); ROWS = localRows(); buildDash(); };
+  if ($("#clear")) $("#clear").onclick = () => { if (confirm("Delete all local demo responses?")){ localStorage.removeItem(LS); ROWS = []; buildDash(); } };
+  drawTab();
+}
+const COL = {a_lot:"#1b9c6b", little:"#1d6fe5", name_only:"#f5a524", never:"#8794ab"};
+function drawTab(){
+  const body = $("#tabbody"); let h = "";
+  if (tab === "edit"){ drawEditor(body); return; }
+  if (!A.n){ body.innerHTML = `<div class="glass empty">No responses yet. Share the survey link and results will appear here. </div>`; return; }
+  const n = A.n;
+  if (tab === "overview"){
+    h += `<div class="kpis">
+      ${kpi(n,"","Total responses")}${kpi(pct(A.aided,n),"%","Aided awareness")}${kpi(pct(A.recallAny,n),"%","Unaided recall")}${kpi(pct(A.fam.a_lot,n),"%","Know Guardian well")}${kpi(pct(A.uninsured,n),"%","Hold no insurance")}</div>
+    <div class="grid2">
+      <div class="glass panel funnel"><h3>Familiarity with Guardian</h3><p class="sub">How well respondents know the brand</p>${bars(Object.keys(FAM).map(k => ({l:FAM_SHORT[k], v:pct(A.fam[k],n), c:COL[k]})), {max:100})}</div>
+      <div class="glass panel"><h3>Where people see insurance ads</h3><p class="sub">% of respondents, past month</p>${bars(A.channels.map(([c,v]) => ({l:c, v:pct(v,n)})), {max:100})}</div>
+      <div class="glass panel"><h3>Top-of-mind companies</h3><p class="sub">% of respondents naming each (unaided)</p>${bars(A.mentions.slice(0,8).map(([c,v]) => ({l:c, v:pct(v,n), c: isG(c) ? "#f5a524" : null})), {max:100})}</div>
+      <div class="glass panel"><h3>Current insurance held</h3><p class="sub">% of respondents</p>${bars(A.ins.map(([c,v]) => ({l:c, v:pct(v,n)})), {max:100})}</div>
+    </div>`;
+  } else if (tab === "insights"){
+    h += `<div class="panel glass"><h3> Key findings</h3><p class="sub">Generated automatically from the ${n} responses collected so far.</p>${A.insights.map((i,k) => `<div class="insight ${i.t}" style="animation-delay:${k*70}ms"><span class="em">${i.e}</span><div><b>${esc(i.h)}</b><p>${esc(i.p)}</p></div></div>`).join("")}</div>`;
+  } else if (tab === "analysis"){
+    h += `<div class="grid2">
+      <div class="glass panel"><h3>Awareness by parish</h3><p class="sub">% who have heard of Guardian (n in brackets; under 3 is unreliable)</p>${bars(A.byParish.map(p => ({l:`${p.k} (${p.n})`, v:p.rate})), {max:100})}</div>
+      <div class="glass panel"><h3>Awareness by gender</h3><p class="sub">% who have heard of Guardian</p>${bars(A.byGender.map(p => ({l:`${p.k} (${p.n})`, v:p.rate})), {max:100})}
+        <h3 style="margin-top:22px">Awareness by insurance status</h3><p class="sub">% who have heard of Guardian</p>${bars([{l:"Has insurance", v:A.awareIns},{l:"No insurance", v:A.awareNo}], {max:100})}</div>
+      <div class="glass panel"><h3>Awareness by ad channel seen</h3><p class="sub">Among people who saw ads on each channel (3+ people)</p>${A.chanAware.length ? bars(A.chanAware.map(c => ({l:`${c.k} (${c.n})`, v:c.rate})), {max:100}) : '<p class="sub">Not enough data yet.</p>'}</div>
+      <div class="glass panel"><h3>Share of mind: all companies</h3><p class="sub">Number of respondents naming each</p>${bars(A.mentions.slice(0,12).map(([c,v]) => ({l:c, v, c:isG(c) ? "#f5a524" : null})), {fmt:v => v})}</div>
+    </div>
+    ${A.custom.length ? A.custom.map(c => `<div class="glass panel" style="margin-bottom:18px"><h3>${esc(c.q.title)}</h3><p class="sub">${c.n} answer${c.n === 1 ? "" : "s"} (added question)</p>${c.texts ? (c.texts.length ? c.texts.map(t => `<div class="insight info"><span class="em"></span><div><p style="color:var(--text)">${esc(t)}</p></div></div>`).join("") : '<p class="sub">No answers yet.</p>') : (c.list.length ? bars(c.list.map(([l, v]) => ({l, v:pct(v, c.n)})), {max:100}) : '<p class="sub">No answers yet.</p>')}</div>`).join("") : ""}
+    <div class="glass panel"><h3>What Guardian is best known for</h3><p class="sub">Most common words in ${A.kfN} free-text answers</p>${A.words.length ? `<div class="cloud">${A.words.map(([w,c],i) => `<span style="font-size:${.85 + c / A.words[0][1] * 1.1}rem;animation-delay:${i*50}ms">${esc(w)} <small style="color:var(--mute)">${c}</small></span>`).join("")}</div>` : '<p class="sub">No text answers yet.</p>'}
+      ${A.quotes.length ? `<h3 style="margin:18px 0 8px">In their words</h3>${A.quotes.map(q => `<div class="insight info"><span class="em"></span><div><p style="color:var(--text)">${esc(q)}</p></div></div>`).join("")}` : ""}</div>`;
+  } else if (tab === "responses"){
+    h += `<div class="glass panel"><div class="dash-head" style="margin-bottom:10px"><div><h3>All responses</h3><p class="sub" style="margin:0">${n} total, newest first</p></div><input class="field search" id="q" placeholder="Search responses…"></div><div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Gender</th><th>Parish</th><th>Has</th><th>Companies named</th><th>Best known for</th><th>Familiarity</th><th>Ads seen</th>${QUESTIONS.filter(q => q.custom).map(q => `<th>${esc(q.title)}</th>`).join("")}</tr></thead><tbody id="rb"></tbody></table></div></div>`;
+  } else {
+    h += `<div class="dl">
+      ${dl("csv","","Responses (CSV)","Every raw response. Opens in Excel or Sheets.")}
+      ${dl("sum","","Summary tables (CSV)","All aggregated metrics in one file.")}
+      ${dl("md","","Insights (Markdown)","Key findings as plain text for emails or slides.")}
+      ${dl("html","","Full report (HTML)","Charts and insights. Open and Print → Save as PDF.")}
+      ${dl("json","","Raw data (JSON)","For further analysis in code.")}</div>`;
+  }
+  body.innerHTML = h; animate(body);
+  if (tab === "responses"){ const draw = (f = "") => { $("#rb").innerHTML = ROWS.filter(r => JSON.stringify(r).toLowerCase().includes(f)).map(r => `<tr><td>${new Date(r.created_at).toLocaleDateString()}${r.is_test ? ' <span class="tag test">test</span>' : ""}</td><td>${esc(r.gender)}</td><td>${esc(r.parish)}</td><td>${r.insurance_types.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</td><td>${r.companies.map(esc).join(", ")}</td><td>${esc(r.known_for || "")}</td><td>${esc(FAM_SHORT[r.familiarity])}</td><td>${r.ad_channels.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</td>${QUESTIONS.filter(q => q.custom).map(q => `<td>${esc([].concat((r.extra || {})[q.id] ?? "").join(", "))}</td>`).join("")}</tr>`).join("") || `<tr><td colspan=9 class="empty">No matches</td></tr>`; }; draw(); $("#q").oninput = e => draw(e.target.value.toLowerCase()); }
+  if (tab === "downloads") body.querySelectorAll(".dlc").forEach(b => b.onclick = () => download(b.dataset.k));
+}
+const kpi = (v, suf, l) => `<div class="glass kpi"><div class="n" data-count="${v}" data-suf="${suf}">0${suf}</div><div class="l">${l}</div></div>`;
+const dl = (k, e, b, s) => `<button class="glass dlc" data-k="${k}"><span class="em">${e}</span><b>${b}</b><span>${s}</span></button>`;
+
+/* ============ editor (admin) ============ */
+let ED = null;
+const inp = (id, v, max, ph = "") => `<input class="field" data-f="${id}" maxlength="${max}" value="${esc(v)}" placeholder="${esc(ph)}">`;
+const area = (id, v, max, rows = 3) => `<textarea class="field" data-f="${id}" rows="${rows}" maxlength="${max}">${esc(v)}</textarea>`;
+function drawEditor(body){
+  if (!ED){ ED = JSON.parse(JSON.stringify(SC)); ED.order = resolveQuestions(SC).map(q => q.key); }
+  const w = ED.welcome, qs = resolveQuestions(ED);
+  const chips = [0, 1, 2, 3].map(i => `<div class="edcol"><label>Chip ${i + 1}</label>${inp("chip" + i, w.chips[i] || "", 40, i < 3 ? "" : "(optional)")}</div>`).join("");
+  const cards = qs.map((q, i) => `<div class="edcard" data-k="${esc(q.key)}">
+    <div class="edrow"><b>Question ${i + 1}</b><span class="tag">${q.custom ? TYPES[q.type] : "Built-in"}</span><span style="flex:1"></span>
+      <button class="cta ghost sm" data-a="up" ${i === 0 ? "disabled" : ""}>↑</button><button class="cta ghost sm" data-a="down" ${i === qs.length - 1 ? "disabled" : ""}>↓</button>
+      ${q.custom ? '<button class="cta ghost sm" data-a="del"> Remove</button>' : ""}</div>
+    <div class="edrow"><div class="edcol"><label>Question</label>${inp("qt", q.title, 200)}</div></div>
+    <div class="edrow"><div class="edcol"><label>Helper text under the question (optional)</label>${inp("qh", q.hint || "", 200)}</div></div>
+    ${q.custom ? `<div class="edrow"><div><label>Answer type</label><select class="field" data-f="qtype"><option value="single" ${q.type === "single" ? "selected" : ""}>Pick one</option><option value="multi" ${q.type === "multi" ? "selected" : ""}>Pick several</option><option value="text" ${q.type === "text" ? "selected" : ""}>Short answer</option></select></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:18px"><input type="checkbox" data-f="qreq" ${q.required ? "checked" : ""}> Required</label></div>
+      ${q.type === "text" ? "" : `<div class="edrow"><div class="edcol"><label>Answer choices, one per line (2 to 12)</label>${area("qopts", q.opts.map(o => o[0]).join("\n"), 800, 4)}</div></div>`}`
+      : '<p class="sub" style="margin:4px 0 0">The answer choices of built-in questions are fixed so results stay comparable. You can change the wording.</p>'}
+  </div>`).join("");
+  body.innerHTML = `<div class="ed">
+    <div class="glass panel"><h3> Welcome page</h3><p class="sub">The first thing people see.</p>
+      <div class="edrow"><div><label>Icon</label>${inp("emoji", w.emoji, 8)}</div><div class="edcol"><label>Title, first part</label>${inp("ta", w.title_a, 80)}</div><div class="edcol"><label>Title, highlighted part</label>${inp("tb", w.title_b, 60)}</div></div>
+      <div class="edrow"><div class="edcol"><label>Intro</label>${area("intro", w.intro, 400)}</div></div>
+      <div class="edrow">${chips}</div><p class="sub">Use <b>{n}</b> in a chip to show the number of questions.</p>
+      <div class="edrow"><div class="edcol"><label>Start button</label>${inp("cta", w.cta, 30)}</div></div></div>
+    <div class="glass panel" style="margin-top:18px"><h3> Thank-you page</h3>
+      <div class="edrow"><div class="edcol"><label>Title</label>${inp("tt", ED.thanks.title, 60)}</div></div>
+      <div class="edrow"><div class="edcol"><label>Message</label>${area("tx", ED.thanks.text, 300)}</div></div></div>
+    <div class="glass panel" style="margin-top:18px"><h3> Questions</h3><p class="sub">Reorder, reword, or add your own. Changing the wording of a question after people have answered changes what older answers meant.</p>
+      ${cards}<button class="cta ghost" id="addq" ${ED.custom.length >= 10 ? "disabled" : ""}> Add a question</button></div>
+    <div class="glass panel" style="margin-top:18px"><div class="edrow"><button class="cta" id="savecfg">Save changes</button><button class="cta ghost" id="resetcfg">Reset to the original wording</button><span id="edmsg"></span></div>
+      <p class="sub" style="margin:8px 0 0">Saved changes go live for new respondents straight away.</p></div></div>`;
+  wireEditor(body);
+}
+function edKey(el){ return el.closest(".edcard")?.dataset.k; }
+function edQ(k){ return k.startsWith("x_") ? ED.custom.find(c => "x_" + c.id === k) : null; }
+function wireEditor(body){
+  const msg = (t, ok) => { const m = $("#edmsg"); m.textContent = t; m.className = ok ? "okmsg" : "err"; };
+  body.oninput = e => {
+    const f = e.target.dataset.f; if (!f) return; const v = e.target.type === "checkbox" ? e.target.checked : e.target.value, k = edKey(e.target);
+    if (k){
+      const c = edQ(k);
+      if (f === "qt") c ? c.title = v : ((ED.builtin[k] ||= {}).title = v);
+      else if (f === "qh") c ? c.hint = v : ((ED.builtin[k] ||= {}).hint = v);
+      else if (c && f === "qreq") c.required = v;
+      else if (c && f === "qopts") c.opts = v.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 12);
+    } else if (f.startsWith("chip")){ ED.welcome.chips[+f.slice(4)] = v; }
+    else { const w = ED.welcome; if (f === "emoji") w.emoji = v; else if (f === "ta") w.title_a = v; else if (f === "tb") w.title_b = v; else if (f === "intro") w.intro = v; else if (f === "cta") w.cta = v; else if (f === "tt") ED.thanks.title = v; else if (f === "tx") ED.thanks.text = v; }
+  };
+  body.onchange = e => { if (e.target.dataset.f === "qtype"){ const c = edQ(edKey(e.target)); if (c){ c.type = e.target.value; if (c.type === "text") c.opts = []; else if (c.opts.length < 2) c.opts = ["Option 1", "Option 2"]; drawEditor(body); } } };
+  body.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "addq"){ const id = "c" + Math.floor(rnd() * 36 ** 5).toString(36).padStart(5, "0"); ED.custom.push({id, type:"single", title:"New question", hint:"", required:true, opts:["Option 1", "Option 2"]}); ED.order.push("x_" + id); drawEditor(body); return; }
+    if (b.id === "savecfg") return saveEditor(msg);
+    if (b.id === "resetcfg"){ if (confirm("Go back to the original wording? Your extra questions are removed from the survey (answers already collected are kept).")){ ED = JSON.parse(JSON.stringify(DEFAULT_CFG)); ED.order = resolveQuestions(ED).map(q => q.key); drawEditor(body); msg("Not saved yet. Press Save changes to publish.", true); } return; }
+    const k = edKey(b), a = b.dataset.a; if (!k || !a) return;
+    const i = ED.order.indexOf(k);
+    if (a === "up" && i > 0) [ED.order[i - 1], ED.order[i]] = [ED.order[i], ED.order[i - 1]];
+    if (a === "down" && i < ED.order.length - 1) [ED.order[i + 1], ED.order[i]] = [ED.order[i], ED.order[i + 1]];
+    if (a === "del" && confirm("Remove this question from the survey? Answers already collected are kept.")){ ED.custom = ED.custom.filter(c => "x_" + c.id !== k); ED.order = ED.order.filter(x => x !== k); }
+    drawEditor(body);
+  };
+}
+async function saveEditor(msg){
+  const w = ED.welcome, out = {welcome:{...w, chips:w.chips.map(c => (c || "").trim()).filter(Boolean)}, thanks:ED.thanks, builtin:{}, custom:[], order:ED.order};
+  const bad = t => { msg(t, false); return false; };
+  if (!w.title_a.trim() || !w.intro.trim() || !w.cta.trim()) return bad("The welcome title, intro and button text can't be empty.");
+  if (!ED.thanks.title.trim() || !ED.thanks.text.trim()) return bad("The thank-you title and message can't be empty.");
+  for (const q of resolveQuestions(ED)){
+    if (!q.title.trim()) return bad("Every question needs some text.");
+    if (q.custom){
+      if (q.type !== "text" && q.opts.length < 2) return bad(`"${q.title}" needs at least two answer choices.`);
+      out.custom.push({id:q.id, type:q.type, title:q.title.trim(), hint:(q.hint || "").trim(), required:q.required, opts:q.type === "text" ? [] : q.opts.map(o => o[0])});
+    } else out.builtin[q.key] = {title:q.title.trim(), hint:(q.hint || "").trim()};
+  }
+  const btn = $("#savecfg"); btn.disabled = true; btn.textContent = "Saving…";
+  try{
+    await API.saveConfig(PW, out);
+    SC = mergeCfg(out); applyCfg(); reset(); ED = null; A = analyze(ROWS);
+    drawTab(); const m = $("#edmsg"); if (m){ m.textContent = "Saved ✓ New respondents see the changes now."; m.className = "okmsg"; }
+  }catch(e){ msg(e.message, false); btn.disabled = false; btn.textContent = "Save changes"; }
+}
+
+/* ============ downloads ============ */
+const csvCell = v => { v = Array.isArray(v) ? v.join("; ") : (v ?? ""); v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+const toCSV = rows => rows.map(r => r.map(csvCell).join(",")).join("\r\n");
+function save(name, mime, text){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type:mime})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function summaryRows(){
+  const n = A.n, r = [["Section","Metric","Count","Percent"]];
+  r.push(["Overview","Total responses",n,""],["Overview","Aided awareness",A.aided,pct(A.aided,n)],["Overview","Unaided recall of Guardian",A.recallAny,pct(A.recallAny,n)],["Overview","Guardian named first",A.recallFirst,pct(A.recallFirst,n)]);
+  Object.keys(FAM).forEach(k => r.push(["Familiarity", FAM_SHORT[k], A.fam[k], pct(A.fam[k],n)]));
+  A.ins.forEach(([k,v]) => r.push(["Insurance held", k, v, pct(v,n)]));
+  A.channels.forEach(([k,v]) => r.push(["Ad channels seen", k, v, pct(v,n)]));
+  A.mentions.forEach(([k,v]) => r.push(["Companies named", k, v, pct(v,n)]));
+  A.byParish.forEach(p => r.push(["Awareness by parish", `${p.k} (n=${p.n})`, p.aware, p.rate]));
+  A.byGender.forEach(p => r.push(["Awareness by gender", `${p.k} (n=${p.n})`, p.aware, p.rate]));
+  A.words.forEach(([w,c]) => r.push(["Keywords: best known for", w, c, pct(c,A.kfN)]));
+  return r;
+}
+function insightsMD(){ return `# Insurance awareness survey: key findings\n\n_${A.n} responses, generated ${new Date().toLocaleString()}_\n\n` + A.insights.map(i => `## ${i.e} ${i.h}\n${i.p}\n`).join("\n"); }
+function reportHTML(){
+  const n = A.n, b = (l, v, c) => `<tr><td style="width:34%">${esc(l)}</td><td><div style="background:#e5e7eb;border-radius:9px;height:16px"><div style="width:${Math.min(100,v)}%;background:${c||"#0b5cab"};height:16px;border-radius:9px"></div></div></td><td style="width:60px;text-align:right">${v}%</td></tr>`;
+  const sec = (t, rows) => `<h2>${t}</h2><table>${rows.join("")}</table>`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Insurance awareness report</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:30px auto;padding:0 20px;color:#111827}h1{font-size:2rem}h2{margin-top:30px;border-bottom:2px solid #0b5cab;padding-bottom:4px}table{width:100%;border-collapse:collapse}td{padding:5px 8px;font-size:.92rem}.k{display:flex;gap:14px;flex-wrap:wrap}.k div{flex:1;min-width:130px;background:#eef4fb;border-radius:12px;padding:14px}.k b{font-size:1.8rem;display:block}.i{margin:10px 0;padding:10px 14px;border-left:4px solid #0b5cab;background:#f9fafb}@media print{body{margin:0}}</style></head><body><h1> Insurance awareness survey report</h1><p>${n} responses · generated ${new Date().toLocaleDateString()}</p>
+  <div class="k"><div><b>${pct(A.aided,n)}%</b>Aided awareness</div><div><b>${pct(A.recallAny,n)}%</b>Unaided recall</div><div><b>${pct(A.fam.a_lot,n)}%</b>Know well</div><div><b>${pct(A.uninsured,n)}%</b>Uninsured</div></div>
+  <h2>Key findings</h2>${A.insights.map(i => `<div class="i"><b>${i.e} ${esc(i.h)}</b><br>${esc(i.p)}</div>`).join("")}
+  ${sec("Familiarity with Guardian", Object.keys(FAM).map(k => b(FAM_SHORT[k], pct(A.fam[k],n))))}
+  ${sec("Top-of-mind companies", A.mentions.slice(0,10).map(([c,v]) => b(c, pct(v,n), isG(c) ? "#f59e0b" : null)))}
+  ${sec("Ad channels seen", A.channels.map(([c,v]) => b(c, pct(v,n))))}
+  ${sec("Insurance held", A.ins.map(([c,v]) => b(c, pct(v,n))))}
+  ${sec("Awareness by parish", A.byParish.map(p => b(`${p.k} (n=${p.n})`, p.rate)))}
+  ${sec("Awareness by gender", A.byGender.map(p => b(`${p.k} (n=${p.n})`, p.rate)))}
+  ${A.words.length ? `<h2>Best known for (keywords)</h2><p>${A.words.map(([w,c]) => esc(w) + " (" + c + ")").join(" · ")}</p>` : ""}
+  </body></html>`;
+}
+function download(k){
+  const d = new Date().toISOString().slice(0,10);
+  if (k === "csv") save(`responses-${d}.csv`, "text/csv", toCSV([["id","submitted_at","gender","parish","insurance_held","companies_named","best_known_for","familiarity","ad_channels","is_test",...QUESTIONS.filter(q => q.custom).map(q => q.title)], ...ROWS.map(r => [r.id, r.created_at, r.gender, r.parish, r.insurance_types, r.companies, r.known_for, FAM_SHORT[r.familiarity], r.ad_channels, r.is_test ? "yes" : "", ...QUESTIONS.filter(q => q.custom).map(q => (r.extra || {})[q.id] ?? "")])]));
+  if (k === "sum") save(`summary-${d}.csv`, "text/csv", toCSV(summaryRows()));
+  if (k === "md") save(`insights-${d}.md`, "text/markdown", insightsMD());
+  if (k === "html") save(`report-${d}.html`, "text/html", reportHTML());
+  if (k === "json") save(`responses-${d}.json`, "application/json", JSON.stringify(ROWS, null, 2));
+}
+
+/* ============ demo seed ============ */
+function seedDemo(){
+  const pick = a => a[rnd() * a.length | 0], rows = localRows();
+  const cos = ["Sagicor","Advantage General","Fosrich","Guardian General","Jamaica National","ICWI","Beacon","Sagicor","Guardian","Advantage"];
+  const known = ["fast claims","motor insurance","big company","good customer service","reliable and trusted","reasonable premiums","life insurance","auto cover","claims payout","television ads"];
+  for (let i = 0; i < 60; i++){
+    const p = rnd(), fam = p < .12 ? "never" : p < .4 ? "name_only" : p < .8 ? "little" : "a_lot";
+    const ins = rnd() < .3 ? ["None"] : ["Auto","Property","Commercial"].filter(() => rnd() < .5);
+    const ch = rnd() < .08 ? ["Nowhere"] : CHANNELS.map(c => c[0]).filter(c => c !== "Nowhere" && rnd() < (["Radio","Social Media","Television"].includes(c) ? .6 : .2));
+    rows.push({id:crypto.randomUUID(), created_at:new Date(Date.now() - rnd() * 6e8).toISOString(), gender:pick(["Male","Female","Female","Male","Prefer not to say"]), parish:pick(PARISHES), insurance_types:ins.length ? ins : ["Auto"], companies:[pick(cos),pick(cos),pick(cos)], known_for:rnd() < .7 ? pick(known) : null, familiarity:fam, ad_channels:ch.length ? ch : ["Radio"]});
+  }
+  localStorage.setItem(LS, JSON.stringify(rows));
+}
+</script>
+</body>
+</html>
