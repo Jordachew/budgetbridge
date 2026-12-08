@@ -8,3 +8,12 @@ A static, animated web survey with a password-protected results area (responses,
 - `vercel.json`: deploy the `guardian-survey` folder as a static site on Vercel.
 
 Admin password: `ADMIN` (change it with `update survey_admin set password_hash = crypt('NEW', gen_salt('bf'));`).
+
+## Version 2: editing the survey, test data
+
+Run `supabase/schema_v2.sql` once (after `schema.sql`) in the Supabase SQL editor. It adds:
+
+- an **Edit survey** button in the admin area: change the welcome page, the thank-you page, the wording of every question, and add, reorder or remove your own questions (pick one, pick several, short answer). Built-in questions keep their answer choices so results stay comparable.
+- **test data**: "Add 20 test responses" and "Delete test data" buttons. Test rows are flagged and never mixed up with real ones.
+
+The page still works before the SQL is run: it falls back to the original wording and the edit and test-data buttons show a message.
